@@ -1,0 +1,15 @@
+#!/bin/bash
+
+#
+# Use this script for running a DOSBox-X instace from the current working directory
+# Place it in a directory available in PATH (like ~/local/bin/)
+#
+
+currentDir="\"$PWD\""
+currentDir="mount c $currentDir"
+
+if [[ -z $1 ]] then
+	dosbox-x -c "$currentDir" -c 'C:' -c 'cls' -c '@if exist autoexec.bat autoexec.bat'
+else
+	dosbox-x -c "$currentDir" -c 'C:' -c 'cls' -c "$1"
+fi
