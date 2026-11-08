@@ -2,6 +2,22 @@
 save.sh
 push.sh
 
+# Binaries
+*.exe
+*.EXE
+*.dll
+*.DLL
+*.com
+*.COM
+*.obj
+*.OBJ
+*.o
+*.O
+*.iso
+*.ISO
+*.bin
+*.BIN
+
 # Other
 .vscode/*
 !.vscode/extensions.json
