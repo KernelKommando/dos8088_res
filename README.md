@@ -3,10 +3,10 @@ A few sample applications for my own personal usage, with explations on what eve
 You can use these to get you started with 8088 assembly :] 
 
 ## Useful stuff
- - [How to Setup JWasm in my System?](DOCS/SETWASM.md)
- - [How to Setup DOSBox-X Debugger in my System?](DOCS/SET_DB-X.md)
- - [How to use the DOSBox-X Debugger?](DOCS/USE_DB-X.md)
- - [Recommended Hex Editors?](DOCS/HEXEDTRS.md)
+ - [1. How to Setup JWasm in my System?](DOCS/SETWASM.md)
+ - [2. How to Setup DOSBox-X Debugger in my System?](DOCS/SET_DB-X.md)
+ - [3. How to use the DOSBox-X Debugger?](DOCS/USE_DB-X.md)
+ - [4. Recommended Hex Editors?](DOCS/HEXEDTRS.md)
 
 
 
