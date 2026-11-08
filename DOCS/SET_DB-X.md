@@ -3,8 +3,12 @@
 
 On modern operating system the best one in my opinion is DOSBox-X, it has all the things you expect from any proper debugger (like memory/code viewer, breakpoints, step into/trace,...) while also providing save states and few nice things like a VGA registers display command. 
 
+## Installing DOSBox-X
+
 ### Windows
 You can just download the official binaries from the [Releases page](https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.10.01). Get either the Setup EXE installer or any of the zipped archives with ``vsbuild`` in their name. There are also versions for Windows XP and Windows 9x (the ones with ``lowend9x`` in the name).
+
+(TODO: Explain how to add to PATH)
  
 ### Linux
 So you are on Linux... my condolences. While DOSBox-X is available in most the official repositories from Ubuntu and such, these dont actually come with the necesary debug features that we need. This means... compiling from source (yet again):
@@ -43,6 +47,15 @@ By default DOSBox-X is using the "auto" CPU configuration, which causes issies w
 
 Now the debugger should be ready to use!
 
+## Helper Scripts
+Now by default DOSBox-X cannot access the filesystem unless you use the "Drive" options in the menu bar or use the "mount" command, after awhile both get pretty anoyying to use. 
 
+Here's a few helper scripts you can use to make the whole process easier:
+
+### Windows
+(TODO)
+
+### Linux
+The ``dos`` tool located at ``TOOLS/linux/`` is a bash script that you can call from any terminal session to automatically mount the current directory and launch dosbox-x immediately. Just place it in ``~./local/bin/``, make it executable with ``chmod +x dos`` and you are good to go! All you've gotta do now is open a new terminal session and type ``dos``!!!
 
 
