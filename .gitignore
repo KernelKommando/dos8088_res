@@ -18,6 +18,9 @@ push.sh
 *.bin
 *.BIN
 
+# JWasm error output
+*.err
+
 # Other
 .vscode/*
 !.vscode/extensions.json
