@@ -14,8 +14,27 @@ Note that Jwasm for DOS comes in 2 flavors, "JWASMD" for 386 and newer systems, 
 ## On Windows
 Download the latest executable from [here](https://github.com/Baron-von-Riedesel/JWasm/releases/tag/v2.21). Select the one that says ``win32`` at the end.
 
-Place it anywhere in your system drive, for example ``C:\Program Files\JWasm`` and add it to your path.
-How to add it to the path:
+Place it anywhere in your system drive, for example ``C:\Program Files\JWasm`` and add this location to your path:
+
+**Open Environment Varibles Settings On Windows 7/8/10/11**
+Go to the Start menu and search for "Edit Environment Variables", hit the first option that comes up, then click on "Environment Vairables"
+
+**Open Environment Varibles Settings On Windows 2000/XP**
+Right click on My Computer, then go to Properties -> Advanced -> Environment Vairables.
+
+In "System variables", double click on "Path". On the "Variable Value" field, add ``;`` and paste next to it the location to JWasm at the end, without deleting the previous contents.
+
+For example, if it previously looked like this:
+```
+%SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem
+```
+
+Now it should look like this:
+```
+%SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem;C:\Program Files\JWasm
+```
+
+Now you should be able to run JWasm for any CMD/Powershell window.
 
 ## On Linux 
 JWasm is not available in binary form, and you must compile it from source, fortunately this is simple to do, in a terminal you can do:
