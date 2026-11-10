@@ -9,18 +9,18 @@ For example if you extracted everything into ``C:\JWASM``
 PATH %PATH%;C:\JWASM
 ```
 
-Note that Jwasm for DOS comes in 2 flavors, "JWASMD" for 386 and newer systems, and JWASMR for 8088 systems.
+Note that Jwasm for DOS comes in 2 flavors, "JWASMD" for 386 and newer systems, and "JWASMR" for 8088 systems.
 
 ## On Windows
 Download the latest executable from [here](https://github.com/Baron-von-Riedesel/JWasm/releases/tag/v2.20). Select the one that says ``win32`` at the end.
 
-Place it anywhere in your system drive, for example `` C:\Program Files\JWasm`` and add it to your path.
+Place it anywhere in your system drive, for example ``C:\Program Files\JWasm`` and add it to your path.
 How to add it to the path:
 
 ## On Linux 
-JWasm is not available in binary form, and you must compile it from source, fortunately this is simple to do, in a Terminal you can do:
+JWasm is not available in binary form, and you must compile it from source, fortunately this is simple to do, in a terminal you can do:
 
- 1. Clone the repo
+ 1. Clone the repo (this will place a new JWasm directory in the current directory on your terminal instance.)
 ```
 git clone https://github.com/Baron-von-Riedesel/JWasm.git
 ```
@@ -37,6 +37,6 @@ cd build/GccUnixR
 mkdir ~/.local/bin/
 cp jwasm ~/.local/bin/
 ```
-Log out and log in to make sure JWasm is available in all terminal instances.
+Log out and log in to make sure JWasm is available in all terminal instances, open another terminal instance and type ``jwasm`` to see if it works. You can then now delete the JWasm directory if you wish.
 
 
