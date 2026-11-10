@@ -28,8 +28,8 @@ sudo apt install automake gcc g++ make libncurses-dev nasm libsdl-net1.2-dev lib
  3. Build the emulator:
 ```
 cd dosbox-x
-chmod +x build-debug.sh
-./build-debug.sh
+chmod +x build-debug
+./build-debug
 ```
 
  4. Install in your home folder, while ``sudo make install`` could work, I much rather place it in your local bin directory to avoid a myriad of issues:
