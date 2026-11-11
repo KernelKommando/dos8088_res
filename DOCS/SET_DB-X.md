@@ -40,7 +40,7 @@ So you are on Linux... my condolences. While DOSBox-X is available in most the o
 git clone https://github.com/joncampbell123/dosbox-x.git
 ```
 
- 2. Install all the missing dependencies. On Linux Mint 22.3 you can try this (in other distros you'll have to this figure out yourself)
+ 2. Install all the missing dependencies. On Ubuntu 24.04 / Linux Mint 22.3 you can try this (in other distros you'll have to this figure out yourself)
 ```
 sudo apt install automake gcc g++ make libncurses-dev nasm libsdl-net1.2-dev libsdl2-net-dev libpcap-dev libslirp-dev fluidsynth libfluidsynth-dev libavdevice60 libavformat-dev libavcodec-dev libavcodec-extra libavcodec-extra60 libswscale-dev libfreetype-dev libxkbfile-dev libxrandr-dev
 ```
