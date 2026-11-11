@@ -22,6 +22,9 @@ Go to the Start menu and search for "Edit Environment Variables", hit the first 
 **Open Environment Varibles Settings On Windows 2000/XP**
 Right click on My Computer, then go to Properties -> Advanced -> Environment Vairables.
 
+The point is, you have get here:
+![Windows Environment Variables](res/windows_env.png)
+
 In "System variables", double click on "Path". On the "Variable Value" field, add ``;`` and paste next to it the location to JWasm at the end, without deleting the previous contents.
 
 For example, if it previously looked like this:
