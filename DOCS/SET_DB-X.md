@@ -10,13 +10,11 @@ You can just download the official binaries from the [Releases page](https://git
 
 **For Windows 7/8/10/11:** Use ``dosbox-x-windows-2026.10.01-setup.exe``
 
-**For Windows XP:** Use ``dosbox-x-winXP-2026.10.01-setup.exe``
+**For Windows XP:** Use ``dosbox-x-winXP-2026.10.01-setup.exe`` (Installer is mostly functional with a few issues, see [next section](#additional-steps-for-windows-xp) to fix it).
 
 **For Windows 2000 / 98 / Me:** Use ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip`` (There's no installer, see [additional installation steps below](#additional-steps-for-windows-2000--98--me))
 
 When selecting the default build to install, always select **"Visual Studio Build"** and be sure to enable **"Default to SDL2 build (instead of SDL1)"**. Later in the installer, tick the **"Add "Run/Open with DOSBox-X" context menu for Windows Explorer"** option, and proceed with the installation.
-
-Now to run any DOS program, just right click on any Windows Explorer window, select "Run/Open with DOSBox-X" and type the name of the DOS program to run it! (This might not Work on windows XP, see [next section](#additional-steps-for-windows-xp) to fix it).
 
 ### Additional steps for Windows XP
 After installing on Windows XP, when you right click in a folder icon you should an "Open with DOSBox-X" option, but it doesn't work. To fix this, merge the ![winxp-dosbox-x.reg](../TOOLS/winxp/winxp-dosbox-x.reg) file, just download it and open it in your Windows XP system.
@@ -31,7 +29,9 @@ Place ``DOSBox-X`` on the C drive of the Windows operating system, and then merg
 You can launch DOSBox-X from Windows Explorer by right-clicking any folder, and then selecting "Open with DOSBox-X". This will launch DOSBox-x with the selected folder mounted as the virtual C: drive:
 
 ![Open with DOSBox-X](res/open-w-dosbox-x.png)
- 
+
+Just type the name of the program, press Enter and that's it!
+
 ## Installing DOSBox-X on Linux 
 So you are on Linux... my condolences. While DOSBox-X is available in most the official repositories from Ubuntu and such, these dont actually come with the necesary debug features that we need. This means... compiling from source (yet again):
 
@@ -69,7 +69,3 @@ Here's a funky little workaround I came up with: a simple [``dos`` bash script](
 
 **NOTE:** As of November 11, 2026, some versions of DOSBox-X have issues mounting directories with special characters (like for example "~/Público/"), so be sure to run ``dos`` within a directory with no special characters on its path.
 
-## Preparing DOSBox-x for Debugging
-By default DOSBox-X is using the "auto" CPU configuration, which causes issues with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button), in this window select "Normal" option,  then hit OK. Close the previous window by clicking on OK, then hit "Save" and "Save and Restart". 
-
-Now the debugger should be ready to use!
