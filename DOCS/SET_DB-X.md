@@ -23,6 +23,12 @@ After installing on Windows XP, when you right click in a folder icon you should
 After downloading ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip``, extract the ``mingw-build`` directory and rename it to ``DOSBox-X`` (Note that there's no easy way to download and extract files in these versions of Windows out of the box, so you must perform these steps from a modern OS). 
 
 Place ``DOSBox-X`` on the C drive of the Windows operating system, and then merge ![oldwin-dosbox-x.reg](../TOOLS/oldwin/oldwin-dosbox-x.reg).
+
+### Once it's fully setup...
+
+You can launch DOSBox-X from Windows Explorer by right-clicking any folder, and then selecting "Open with DOSBox-X". This will mount the selected folder as the virtual C: drive within the emulator:
+
+![Open with DOSBox-X](res/open-w-dosbox-x.png)
  
 ## Installing DOSBox-X on Linux 
 So you are on Linux... my condolences. While DOSBox-X is available in most the official repositories from Ubuntu and such, these dont actually come with the necesary debug features that we need. This means... compiling from source (yet again):
