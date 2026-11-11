@@ -23,6 +23,7 @@ push.sh
 *.err
 
 # Other
+*.kate-swp
 .vscode/*
 !.vscode/extensions.json
 !.vscode/tasks.json
