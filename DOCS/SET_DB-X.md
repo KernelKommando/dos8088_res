@@ -1,10 +1,10 @@
 # How to Setup DOSBox-X Debugger in my System?
 **NOTE**: If you really need a proper debbuger for DOS, I suggest you to instead use [SoftICE](https://en.wikipedia.org/wiki/SoftICE) (Commercial Software/"Abandoneware") if you can.
 
-On modern operating system the best one in my opinion is DOSBox-X, it has all the things you expect from any proper debugger (like memory/code viewer, breakpoints, step into/trace,...) while also providing a separate view for the debugger window, save states and few nice tools for VGA debugging. 
+On modern operating systems the best one in my opinion is DOSBox-X; on top of it being an excellent DOS emulator, it has all the things you expect from any proper debugger (like memory/code viewer, breakpoints, step into/trace,...) while also providing a separate view for the debugger window, save states and few nice tools for VGA debugging.
 
 ## Installing DOSBox-X on Windows
-You can just download the official binaries from the [Releases page](https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.10.01). Get either the Setup EXE installer or any of the zipped archives with ``vsbuild`` in their name. There are also versions for Windows XP and Windows 9x (the ones with ``lowend9x`` in the name).
+You can just download the official binaries from the [Releases page](https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.10.01). Get either the Setup EXE installer or any of the zipped archives with ``vsbuild`` in their name. There are also versions for Windows XP and older Windows versions.
 
 **For Windows 7/8/10/11:** Use ``dosbox-x-windows-2026.10.01-setup.exe``
 
@@ -26,7 +26,7 @@ Place ``DOSBox-X`` on the C drive of the Windows operating system, and then merg
 
 ### Once it's fully setup...
 
-You can launch DOSBox-X from Windows Explorer by right-clicking any folder, and then selecting "Open with DOSBox-X". This will mount the selected folder as the virtual C: drive within the emulator:
+You can launch DOSBox-X from Windows Explorer by right-clicking any folder, and then selecting "Open with DOSBox-X". This will launch DOSBox-x with the selected folder mounted as the virtual C: drive:
 
 ![Open with DOSBox-X](res/open-w-dosbox-x.png)
  
