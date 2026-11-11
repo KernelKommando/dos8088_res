@@ -3,6 +3,8 @@
 
 On modern operating systems the best one in my opinion is DOSBox-X; on top of it being an excellent DOS emulator, it has all the things you expect from any proper debugger (like memory/code viewer, breakpoints, step into/trace,...) while also providing a separate view for the debugger window, save states and few nice tools for VGA debugging.
 
+![DOSBox-X with Debugger](res/dosbox-x.png)
+
 ## Installing DOSBox-X on Windows
 You can just download the official binaries from the [Releases page](https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.10.01). Get either the Setup EXE installer or any of the zipped archives with ``vsbuild`` in their name. There are also versions for Windows XP and older Windows versions.
 
@@ -64,6 +66,8 @@ Log out and log in to make sure dosbox-x is available in all terminal instances.
 Unlike Windows, DOSBox-X on Linux cannot easily provide an special context menu shortcut to whatever file manager you happen to be using. Sure, you can use the "Drive" options in the menu bar or use the classic "mount" command, but believe me, this gets old rather quickly.
 
 Here's a funky little workaround I came up with: a simple [``dos`` bash script](../TOOLS/linux/dos) you can call from any terminal session to automatically launch DOSBox-X  with the the current directory mounted as the C drive. Just download it, place it in ``~./local/bin/``, make it executable with ``chmod +x dos`` and you are good to go! All you've gotta do now is open a new terminal session and type ``dos``!!!
+
+**NOTE:** As of November 11, 2026, some versions of DOSBox-X have issues mounting directories with special characters (like for example "~/Público/"), so be sure to run ``dos`` within a directory with no special characters on its path.
 
 ## Preparing DOSBox-x for Debugging
 By default DOSBox-X is using the "auto" CPU configuration, which causes issues with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button), in this window select "Normal" option,  then hit OK. Close the previous window by clicking on OK, then hit "Save" and "Save and Restart". 
