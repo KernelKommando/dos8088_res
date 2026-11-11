@@ -9,7 +9,7 @@ Extract it to whatever folder you want, then to add it to the PATH variable. For
 PATH %PATH%;C:\JWASM
 ```
 
-Note that Jwasm for DOS comes in 2 flavors, "JWASMD" for 386 and newer systems, and "JWASMR" for 8088 systems. Choose whichever executable best in your system, make a copy in the same directory and rename it to "JWASM".
+Note that Jwasm for DOS comes in 2 flavors, "JWASMD.EXE" for 386 and newer systems, and "JWASMR.EXE" for 8088 systems. Choose whichever executable works best in your system and make a copy in the same directory and rename it to "JWASM.EXE".
 
 ## On Windows
 Download the latest executable from [here](https://github.com/Baron-von-Riedesel/JWasm/releases/tag/v2.21). Download the one that says ``win32`` at the end.
