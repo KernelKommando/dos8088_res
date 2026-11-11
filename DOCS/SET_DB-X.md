@@ -10,24 +10,24 @@ You can just download the official binaries from the [Releases page](https://git
 
 **For Windows XP:** Use ``dosbox-x-winXP-2026.10.01-setup.exe``
 
-**For Windows 2000 / 98 / Me:** Use ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip`` (There's no installer, see additional installation steps below)
+**For Windows 2000 / 98 / Me:** Use ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip`` (There's no installer, see [additional installation steps below](#Additional-steps-for-Windows-2000-/-98-/-Me))
 
 When selecting the default build to install, always select **"Visual Studio Build"** and be sure to enable **"Default to SDL2 build (instead of SDL1)"**. Later in the installer, tick the **"Add "Run/Open with DOSBox-X" context menu for Windows Explorer"** option, and proceed with the installation.
 
-Now to run any DOS program, just right click on any Windows Explorer window, select "Run/Open with DOSBox-X" and type the name of the DOS program to run it! (This might not Work on windows XP, see next section to fix it).
+Now to run any DOS program, just right click on any Windows Explorer window, select "Run/Open with DOSBox-X" and type the name of the DOS program to run it! (This might not Work on windows XP, see [next section](Additional-steps-for-Windows-XP) to fix it).
 
 ### Additional steps for Windows XP
-After installing on Windows XP, when you right click in a folder icon you should an "Open with DOSBox-X" option, but it doesn't work. To fix this, merge the [winxp-dosbox-x.reg](../TOOLS/winxp/oldwin-dosbox-x.reg) file, just download it and open it in your Windows XP system.
+After installing on Windows XP, when you right click in a folder icon you should an "Open with DOSBox-X" option, but it doesn't work. To fix this, merge the ![winxp-dosbox-x.reg](../TOOLS/winxp/winxp-dosbox-x.reg) file, just download it and open it in your Windows XP system.
 
 ### Additional steps for Windows 2000 / 98 / Me
 After downloading ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip``, extract the ``mingw-build`` directory and rename it to ``DOSBox-X`` (Note that there's no easy way to download and extract files in these versions of Windows out of the box, so you must perform these steps from a modern OS). 
 
-Place ``DOSBox-X`` on the C drive of the Windows operating system, and then merge ``oldwin-dosbox.reg`` file located in the ``TOOLS/oldwin/`` directory.
+Place ``DOSBox-X`` on the C drive of the Windows operating system, and then merge ![oldwin-dosbox-x.reg](../TOOLS/oldwin/oldwin-dosbox-x.reg).
  
 ## Installing DOSBox-X on Linux 
 So you are on Linux... my condolences. While DOSBox-X is available in most the official repositories from Ubuntu and such, these dont actually come with the necesary debug features that we need. This means... compiling from source (yet again):
 
- 0. DONT INSTALL THE ONE FROM YOU DISTRO'S REPOSITORY. Remove it if already installed.
+ 0. DON'T INSTALL THE ONE FROM YOU DISTRO'S REPOSITORY. Remove it if already installed.
 
  1. Clone the repo
 ```
