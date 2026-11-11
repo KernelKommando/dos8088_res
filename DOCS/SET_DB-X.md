@@ -63,13 +63,9 @@ Log out and log in to make sure dosbox-x is available in all terminal instances.
 ### Linux Helper Script
 Unlike Windows, DOSBox-X on Linux cannot easily provide an special context menu shortcut to whatever file manager you happen to be using. Sure, you can use the "Drive" options in the menu bar or use the classic "mount" command, but believe me, this gets old rather quickly.
 
-Here's a funky little workaround I came up with. The ``dos`` tool located at ``TOOLS/linux/``, this is a bash script that you can call from any terminal session to automatically mount the current directory and launch dosbox-x immediately. Just place it in ``~./local/bin/``, make it executable with ``chmod +x dos`` and you are good to go! All you've gotta do now is open a new terminal session and type ``dos``!!!
+Here's a funky little workaround I came up with: a simple [``dos`` bash script](../TOOLS/linux/dos) you can call from any terminal session to automatically launch DOSBox-X  with the the current directory mounted as the C drive. Just download it, place it in ``~./local/bin/``, make it executable with ``chmod +x dos`` and you are good to go! All you've gotta do now is open a new terminal session and type ``dos``!!!
 
 ## Preparing DOSBox-x for Debugging
 By default DOSBox-X is using the "auto" CPU configuration, which causes issues with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button), in this window select "Normal" option,  then hit OK. Close the previous window by clicking on OK, then hit "Save" and "Save and Restart". 
 
 Now the debugger should be ready to use!
-
-
-
-
