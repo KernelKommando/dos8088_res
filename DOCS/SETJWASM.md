@@ -22,7 +22,7 @@ Go to the Start menu and search for "Edit Environment Variables", hit the first 
 **Open Environment Varibles Settings On Windows 2000/XP:**
 Right click on My Computer, then go to Properties -> Advanced -> Environment Vairables.
 
-The point is, you have get here:
+The point is, you have to get here:
 
 ![Windows Environment Variables](res/windows_env.png)
 

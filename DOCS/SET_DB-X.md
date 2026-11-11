@@ -7,15 +7,17 @@ On modern operating system the best one in my opinion is DOSBox-X, it has all th
 You can just download the official binaries from the [Releases page](https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.10.01). Get either the Setup EXE installer or any of the zipped archives with ``vsbuild`` in their name. There are also versions for Windows XP and Windows 9x (the ones with ``lowend9x`` in the name).
 
 **For Windows 7/8/10/11:** Use ``dosbox-x-windows-2026.10.01-setup.exe``
+
 **For Windows XP:** Use ``dosbox-x-winXP-2026.10.01-setup.exe``
-**For Windows 2000 / 98 / Me:** Use ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip`` (See additional installation steps below)
+
+**For Windows 2000 / 98 / Me:** Use ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip`` (There's no installer, see additional installation steps below)
 
 When selecting the default build to install, always select **"Visual Studio Build"** and be sure to enable **"Default to SDL2 build (instead of SDL1)"**. Later in the installer, tick the **"Add "Run/Open with DOSBox-X" context menu for Windows Explorer"** option, and proceed with the installation.
 
 Now to run any DOS program, just right click on any Windows Explorer window, select "Run/Open with DOSBox-X" and type the name of the DOS program to run it! (This might not Work on windows XP, see next section to fix it).
 
 ### Additional steps for Windows XP
-After installing on Windows XP, when you right click in a folder icon you should an "Open with DOSBox-X" option, but it doesn't work. To fix this, merge the ``run dosbox-x in folder FIX.reg`` file located in the ``TOOLS/winxp/`` directory, just download it and open it in your Windows XP system. 
+After installing on Windows XP, when you right click in a folder icon you should an "Open with DOSBox-X" option, but it doesn't work. To fix this, merge the [winxp-dosbox-x.reg](../TOOLS/winxp/oldwin-dosbox-x.reg) file, just download it and open it in your Windows XP system.
 
 ### Additional steps for Windows 2000 / 98 / Me
 After downloading ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip``, extract the ``mingw-build`` directory and rename it to ``DOSBox-X`` (Note that there's no easy way to download and extract files in these versions of Windows out of the box, so you must perform these steps from a modern OS). 
