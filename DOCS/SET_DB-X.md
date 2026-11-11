@@ -3,20 +3,26 @@
 
 On modern operating system the best one in my opinion is DOSBox-X, it has all the things you expect from any proper debugger (like memory/code viewer, breakpoints, step into/trace,...) while also providing a separate view for the debugger window, save states and few nice tools for VGA debugging. 
 
-## Installing DOSBox-X
-
-### Windows
+## Installing DOSBox-X on Windows
 You can just download the official binaries from the [Releases page](https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.10.01). Get either the Setup EXE installer or any of the zipped archives with ``vsbuild`` in their name. There are also versions for Windows XP and Windows 9x (the ones with ``lowend9x`` in the name).
 
-**For Windows 7/8/10/11:** Use "dosbox-x-windows-2026.10.01-setup.exe"
-**For Windows XP:** Use "dosbox-x-winXP-2026.10.01-setup.exe"
+**For Windows 7/8/10/11:** Use ``dosbox-x-windows-2026.10.01-setup.exe``
+**For Windows XP:** Use ``dosbox-x-winXP-2026.10.01-setup.exe``
+**For Windows 2000 / 98 / Me:** Use ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip`` (See additional installation steps below)
 
 When selecting the default build to install, always select **"Visual Studio Build"** and be sure to enable **"Default to SDL2 build (instead of SDL1)"**. Later in the installer, tick the **"Add "Run/Open with DOSBox-X" context menu for Windows Explorer"** option, and proceed with the installation.
 
-Now to run any DOS program, just right click on any Windows Explorer window, select "Run/Open with DOSBox-X" and type the name of the DOS program to run it!
+Now to run any DOS program, just right click on any Windows Explorer window, select "Run/Open with DOSBox-X" and type the name of the DOS program to run it! (This might not Work on windows XP, see next section to fix it).
 
+### Additional steps for Windows XP
+After installing on Windows XP, when you right click in a folder icon you should an "Open with DOSBox-X" option, but it doesn't work. To fix this, merge the ``run dosbox-x in folder FIX.reg`` file located in the ``TOOLS/winxp/`` directory, just download it and open it in your Windows XP system. 
+
+### Additional steps for Windows 2000 / 98 / Me
+After downloading ``dosbox-x-mingw32_lowend9x-2026.10.01-portable.zip``, extract the ``mingw-build`` directory and rename it to ``DOSBox-X`` (Note that there's no easy way to download and extract files in these versions of Windows out of the box, so you must perform these steps from a modern OS). 
+
+Place ``DOSBox-X`` on the C drive of the Windows operating system, and then merge ``oldwin-dosbox.reg`` file located in the ``TOOLS/oldwin/`` directory.
  
-### Linux
+## Installing DOSBox-X on Linux 
 So you are on Linux... my condolences. While DOSBox-X is available in most the official repositories from Ubuntu and such, these dont actually come with the necesary debug features that we need. This means... compiling from source (yet again):
 
  0. DONT INSTALL THE ONE FROM YOU DISTRO'S REPOSITORY. Remove it if already installed.
@@ -26,7 +32,7 @@ So you are on Linux... my condolences. While DOSBox-X is available in most the o
 git clone https://github.com/joncampbell123/dosbox-x.git
 ```
 
- 2. Install all the missing dependencies (Tested on Linux Mint 22.3, in other distros you'll have to this figure out yourself)
+ 2. Install all the missing dependencies. On Linux Mint 22.3 you can try this (in other distros you'll have to this figure out yourself)
 ```
 sudo apt install automake gcc g++ make libncurses-dev nasm libsdl-net1.2-dev libsdl2-net-dev libpcap-dev libslirp-dev fluidsynth libfluidsynth-dev libavdevice60 libavformat-dev libavcodec-dev libavcodec-extra libavcodec-extra60 libswscale-dev libfreetype-dev libxkbfile-dev libxrandr-dev
 ```
@@ -44,18 +50,18 @@ cd src
 mkdir ~/.local/bin/
 cp dosbox-x ~/.local/bin/
 ```
-Log out and log in to make sure dosbox-x is available in all terminal instances.
-Now when you type ``dosbox-x`` in a new terminal window you can launch the program!
-If it asks for "Setting up the working directory" and you don't know what that does, just hit Yes. 
+Log out and log in to make sure dosbox-x is available in all terminal instances. Now when you type ``dosbox-x`` in a new terminal window you can launch the program! If it asks for "Setting up the working directory" and you don't know what that does, just hit Yes. 
+
+### Linux Helper Script
+Unlike Windows, DOSBox-X on Linux cannot easily provide an special context menu shortcut to whatever file manager you happen to be using. Sure, you can use the "Drive" options in the menu bar or use the classic "mount" command, but believe me, this gets old rather quickly.
+
+Here's a funky little workaround I came up with. The ``dos`` tool located at ``TOOLS/linux/``, this is a bash script that you can call from any terminal session to automatically mount the current directory and launch dosbox-x immediately. Just place it in ``~./local/bin/``, make it executable with ``chmod +x dos`` and you are good to go! All you've gotta do now is open a new terminal session and type ``dos``!!!
 
 ## Preparing DOSBox-x for Debugging
-By default DOSBox-X is using the "auto" CPU configuration, which causes issies with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button), in this window select "Normal" option,  then hit OK. Close the previous window by clicking on OK, then hit "Save" and "Save and Restart". 
+By default DOSBox-X is using the "auto" CPU configuration, which causes issues with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button), in this window select "Normal" option,  then hit OK. Close the previous window by clicking on OK, then hit "Save" and "Save and Restart". 
 
 Now the debugger should be ready to use!
 
-## Linux Helper Script
-Now by default DOSBox-X cannot access the filesystem unless you use the "Drive" options in the menu bar or use the "mount" command, after awhile both get pretty anoyying to use. 
 
-The ``dos`` tool located at ``TOOLS/linux/`` is a bash script that you can call from any terminal session to automatically mount the current directory and launch dosbox-x immediately. Just place it in ``~./local/bin/``, make it executable with ``chmod +x dos`` and you are good to go! All you've gotta do now is open a new terminal session and type ``dos``!!!
 
 

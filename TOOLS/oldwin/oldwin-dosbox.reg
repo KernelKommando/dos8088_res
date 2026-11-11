@@ -1,0 +1,8 @@
+REGEDIT4
+
+[HKEY_CLASSES_ROOT\Directory\shell\DOSBox-X]
+@="Open with DOSBox-X"
+
+[HKEY_CLASSES_ROOT\Directory\shell\DOSBox-X\command]
+@="\"C:\\DOSBox-X\\mingw\\dosbox-x.exe\" -prerun -defaultdir \"C:\\DOSBox-X\\mingw \" \"%v \" -c \"mount c '%1'\" -c \"C:\" -c \"cls\""
+
