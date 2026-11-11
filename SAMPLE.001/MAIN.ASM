@@ -3,9 +3,6 @@
 .code
 org 100h
 
-    push cs
-    pop ds
-
     mov dx, OFFSET helloWorld
     mov ah, 009h
     int 21h
