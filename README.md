@@ -1,5 +1,5 @@
 # JWasm Templates for MS-DOS/8088 Projects
-A few sample applications for my own personal usage, with explations on what everything does.
+A few sample applications for my own personal usage, with explanations on what everything does.
 You can use these to get you started with 8088 assembly :] 
 
 ## Useful stuff

@@ -17,7 +17,7 @@ You can return to normal emulation by typing "run" and pressing Enter, or by pre
 In the Debug menu there's also something called "Debugger Option: Run Watch". If this is enabled when you try to start Debugger Mode, the debug window will update in real time while the emulator runs, though you wont be able to interact with it until you restart the debugger.
 
 ## Navigating the Debugger Window
-The debugger window is separated into 4 areas; Register Overview, Data view, Code Overview and Output. When the debugger is active, you can switch between all 4 by pressing the "TAB" key, with the currently active area highlighted in green. In the Data view, Code Overview and Output areas you can scroll the selected one up or down using the arrow keys or using the "PageUp/PageDown"" keys.
+The debugger window is separated into 4 areas; Register Overview, Data View, Code Overview and Output. When the debugger is active, you can switch between all 4 by pressing the "TAB" key, with the currently active area highlighted in green. In the Data View, Code Overview and Output areas you can scroll the selected one up or down using the arrow keys or using the "PageUp/PageDown"" keys.
 
 **IMPORTANT NOTE FOR THOSE ON LINUX:** The DOSBox-x Debugger will use whatever Terminal you have as the default, and some terminal apps might make use of keys that are required by the DOSBox Debugger, in case of any conflicts, configure your Terminal to use different keys or use a alternate terminal app. In some cases, your terminal app might appear smaller than what what the DOSBox-X Debugger needs, in that case just increase the size of the terminal window to see the full contents.
 
@@ -25,6 +25,8 @@ The debugger window is separated into 4 areas; Register Overview, Data view, Cod
 At the very bottom of the debugger window theres a small command line we can use to perform different tasks, here we can type at any time regardless of which area is highlighted. You can see a full list of supported commands by typing "help" and pressing Enter.
 
 I know, the amount of commands looks overwhelming, but dont worry, as we'll see later, you only need a handful most of the time.
+
+Another important thing to remember is that the debugger keeps a record of all the commands you executed, you can cycle through this history by pressing the F3/F4 keys.
 
 ## Debugging a Simple DOS Program
 In this section we're goin to get the hang of how to work with the debugger, for this let's try a simple exercise:
@@ -35,7 +37,7 @@ In this section we're goin to get the hang of how to work with the debugger, for
 
 We'll be using MAIN.COM from [here](https://github.com/KernelKommando/jwasm_samples/tree/main/SAMPLES/COM).
 
-For this we need to get into a small tangent (I promise this is relevant). So, classic MS-DOS has a built in DEBUG command, and of course DOSBox-X also has it's own equivalent. With this tool we can find where our target program is being loaded in memory.
+For this we need to get into a small tangent (I promise this is relevant). So, classic MS-DOS has a built in DEBUG command, and of course DOSBox-X also has it's own equivalent. With this tool we can *find where our target program is being loaded in memory*.
 
 On the emulator window, first we load the program (which is this case will be called ``MAIN.COM``) with the DEBUG command, this way:
 
@@ -45,11 +47,11 @@ C:\DEBUG MAIN.COM
 
 Then we press "u" and then Enter, something like this will show up:
 
-[DOS DEBUG "U" Command](res/dos-dbg-ucommand.png)
+![DOS DEBUG "U" Command](res/dos-dbg-ucommand.png)
 
 The first line displayed (highlighted in red) has the pointer in memory to where the program is located (in this case ``0DF4:0100``). Now with this information in hand, lets start the debugger.
 
-On the debug window, we can **set a breakpoint** with the "BP" command followed by the pointer.  We want to set a breakpoint where the program starts, so we execute the following command:
+On the debug window, we can *set a breakpoint* with the "BP" command followed by the pointer.  We want to set a breakpoint where the program starts, so we execute the following command:
 
 ```
 BP 0DF4:0100
@@ -61,7 +63,7 @@ We'll get the following message in the Output area:
 
 We can then press F5 key to resume emulation. On the emulator window, we can press "g" and Enter, to start MAIN.COM.
 
-As soon as this happens, the emulator will start the debugger, and now the Code Overview will automatically show us the entrypoint to the program, and from here we can **step through the code**.
+As soon as this happens, the emulator will start the debugger, and now the Code Overview will automatically show us the entrypoint to the program, and from here we can *step through the code*.
 
 ![Output Area - MAIN.COM code](res/debug-window-code.png)
 
@@ -71,25 +73,34 @@ You might notice that once we passed over the print string function, the screen 
 
 
 ## More On Stepping Through Code
+As mentioned earlier, stepping through can be archieved by pressing either the F10 key to step over code or the "0" key to step into code.
 
+**Stepping Into Code** means that the you'll be following the code even inside of a function call or interrupt, while **Stepping Over Code** executes said function without following its code and simply moves to the next instruction.
 
-Register changes get reflected in the Register Overview area; whenever a register value changes, it gets highlighted in Yellow.
+**One important detail**: if there's text written in the debugger command line you won't be able to press "0" to step into code, you must first clear that line so that you can make use of the "0" key again (kinda janky, isn't it?).
 
+Register changes get reflected in the Register Overview area; whenever a instruction changes a register value, it gets highlighted in Yellow unless it returns back to its original value. This is very useful for figuring out if a function or any other piece of code is destroying previously stored values in the registers.
 
-## More on Breakpoints
-As we saw earlier, we use the "BP" debugger command followed by a pointer to set a break point.
+## More On Setting Breakpoints
+As we saw earlier, we use the **BP** debugger command followed by a pointer to set a break point in the code:
 
 ```
 BP XXXX:XXXX
 ```
 
-Breakpoints will appear highlighted in red in the Code Overview area. To remove the last breakpoint, use the "BPDEL" debug command.
+Once set, these breakpoints will appear highlighted in red in the Code Overview area.
 
-You can list all active breakpoints with the "BPLIST" debug command. It will result in something like this:
+You can also use the **BPM** debugger command set a memory breakpoint in a very similar manner, use this to detect memory writes ti an specific memory location:
+
+```
+BPM XXXX:XXXX
+```
+
+It's possible to display all active breakpoints with the **BPLIST** debug command. It will result in something like this:
 
 ![Output Area - BPLIST](res/debug-window-bplist.png)
 
-Each breakpoint has an index number assigned to it. For removing breakpoint, use the "BPDEL" command followed by the index assigned to the breakpoint to delete.
+As for removing a breakpoint can use **BPDEL**, running this command without parameters results in the deletion of the last breakpoint added to the list. To delete an specific breakpoint use the "BPDEL" command followed by the index assigned to the breakpoint you wish to delete:
 
 ```
 BPDEL X
@@ -97,37 +108,57 @@ BPDEL X
 
 To delete all active breakpoints, use ``BPDEL *``.
 
-Alternatively, the F9 key can also be used for setting/removing breakpoints on the instructions highlighted within the Code Overview area.
+Addtionally, the F9 key can also be used for setting/removing breakpoints on the instruction highlighted within the Code Overview area.
+
+## Displaying an Specific Location in Memory in Code Overview / Data View
+There are 2 debugger commands specifically for this purpose; the **C** and **D**, which are followed by the pointer.
+
+For Code Overview:
+
+```
+C XXXX:XXXX
+```
+
+For Data View:
+
+```
+D XXXX:XXXX
+```
+
+## DOS/BIOS Data Debugger Commands
+There are a handful commands that you can use for displaying the internal data values and structures on the Output area without having to meddle with the Data View area.
+
+**DOS MCBS:** Shows all of the memory control blocks in the chain.
+
+**DOS KERN:** Shows DOS kernel memory blocks.
+
+**DOS XMS:** Shows XMS memory handles (eXtended Memory System).
+
+**DOS EMS:** Shows EMS memory handles (Expanded Memory System).
+
+**BIOS MEM:** Shows the BIOS memory blocks (typically above F000:0000)
 
 ## Video Debug Overlay
 This is a feature that allows you to see the current Palette alongsinde other detail in the main emulator window. To enable it, go to the emulator window menubar and then to "Debug" -> "Video Debug Overlay".
 
 ## VGA Debugger Commands
-For some reason, the official DOSBox-X documentation makes no mention of most of these VGA commands, I had to dig through the source code just to find them. Kind of wierd that this is so hidden away, because this commands makes reading VGA/EGA register values much less of chore. Anyway, here they are:
+For some reason, the official DOSBox-X documentation makes no mention of most of these VGA commands, I had to dig through the source code just to find them. Kind of wierd that this is so hidden away, because these commands makes reading VGA/EGA register values much less of chore. Anyway, here they are:
 
-**VRD**
-    Update Screen, might require to be executed at least 2 or 3 times to take effect.
+**VRD:** Update Screen, might require to be executed at least 2 or 3 times to take effect.
 
-    Let's say you are stepping over a function/interrupt that does something related to displaying text (for example ``int 21h, function 09h``), and as soon as it executes, the emulator window remains unchanged (so no new text appeared on screen). What happened here is that while the contents in VRAM did in fact change, the emulated screen only refreshes 70 or 60 times a second (depending on the video mode). The VRD command forces this refresh to happen.
+Let's say you are stepping over a function/interrupt that does something related to displaying text (for example ``int 21h, function 09h``), and as soon as it executes, the emulator window remains unchanged (so no new text appeared on screen). What happened here is that while the contents in VRAM did in fact change, the emulated screen only refreshes 70 or 60 times a second (depending on the video mode). The VRD command forces this refresh to happen.
 
-**VGA CRTC**
-    Shows the CRT Controller registers
+**VGA MODE:** Shows the current state of the VGA video mode
 
-**VGA GC**
-    Shows the Graphics Controller registers
+**VGA DACPAL:** Shows the contents of the 256 color VGA DAC Palette (1 byte per RGB channel, with a minimum value of 0 to a max value of 3Fh)
 
-**VGA DAC**
-    Shows the DAC registers
+**VGA AC:** Shows the Attribute Controller registers and shows what colors from the DAC Palette are being used currently
 
-**VGA SEQ**
-    Shows the VGA Sequencer registers
+**VGA GC:** Shows the Graphics Controller registers
 
-**VGA AC**
-    Shows the Attribute Controller registers and shows what colors from the DAC Palette are being used currently
+**VGA CRTC:** Shows the CRT Controller registers
 
-**VGA MODE**
-    Shows the current state of the VGA video mode
+**VGA SEQ:** Shows the VGA Sequencer registers
 
-**VGA DACPAL**
-    Shows the contents of the 256 color VGA DAC Palette (1 byte per RGB channel, with a minimum value of 0 to a max value of 3Fh)
+**VGA DAC:** Shows the DAC registers
 
