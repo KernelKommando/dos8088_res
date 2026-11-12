@@ -1,7 +1,7 @@
 # How to Setup DOSBox-X Debugger in my System?
 **NOTE**: If you really need a proper debbuger for DOS, I suggest you to instead use [SoftICE](https://en.wikipedia.org/wiki/SoftICE) (Commercial Software/"Abandoneware") if you can.
 
-On modern operating systems the best one in my opinion is DOSBox-X; on top of it being an excellent DOS emulator, it has all the things you expect from any proper debugger (like memory/code viewer, breakpoints, step into/trace,...) while also providing a separate view for the debugger window, save states and few nice tools for VGA debugging.
+On modern operating systems the best one in my opinion is DOSBox-X; on top of it being an excellent DOS emulator, it has all the things you expect from any proper debugger (like register/memory/code viewer, breakpoints, step into/trace,...) while also providing a separate view for the debugger window, save states and few nice tools for VGA debugging.
 
 ![DOSBox-X with Debugger](res/dosbox-x.png)
 
