@@ -19,7 +19,7 @@ In the Debug menu there's also something called "Debugger Option: Run Watch". If
 ## Navigating the Debugger Window
 The debugger window is separated into 4 areas; Register Overview, Data view, Code Overview and Output. When the debugger is active, you can switch between all 4 by pressing the "TAB" key, with the currently active area highlighted in green. In the Data view, Code Overview and Output areas you can scroll the selected one up or down using the arrow keys or using the "PageUp/PageDown"" keys.
 
-**IMPORTANT NOTE FOR THOSE ON LINUX:** The DOSBox-x Debugger will use whatever Terminal you have as the default, and some terminal apps might make use of keys that are required by the DOSBox Debugger, in case of any conflicts, configure your Terminal to use different keys or use a alternate terminal app. In some cases, your terminal app might appear smaller than what what the DOSBox-X Debugger uses, in that case just increase the size of the terminal window to see the full contents.
+**IMPORTANT NOTE FOR THOSE ON LINUX:** The DOSBox-x Debugger will use whatever Terminal you have as the default, and some terminal apps might make use of keys that are required by the DOSBox Debugger, in case of any conflicts, configure your Terminal to use different keys or use a alternate terminal app. In some cases, your terminal app might appear smaller than what what the DOSBox-X Debugger needs, in that case just increase the size of the terminal window to see the full contents.
 
 ## Debugger Commands
 At the very bottom of the debugger window theres a small command line we can use to perform different tasks, here we can type at any time regardless of which area is highlighted. You can see a full list of supported commands by typing "help" and pressing Enter.
@@ -57,30 +57,52 @@ BP 0DF4:0100
 
 We'll get the following message in the Output area:
 
-[Output Area - breakpoint](res/debug-window-bp.png)
+![Output Area - breakpoint](res/debug-window-bp.png)
 
-We can then press F5 key to continue on the emulator window. On the emulator window, we can press "g" and Enter, to start MAIN.COM.
+We can then press F5 key to resume emulation. On the emulator window, we can press "g" and Enter, to start MAIN.COM.
 
 As soon as this happens, the emulator will start the debugger, and now the Code Overview will automatically show us the entrypoint to the program, and from here we can **step through the code**.
 
-[Output Area - MAIN.COM code](res/debug-window-code.png)
+![Output Area - MAIN.COM code](res/debug-window-code.png)
 
 
 
-## More Options for Stepping Through Code
-
-## Setting breakpoints on the Code Overview
-Using F9 key we can set/remove the breakpoint on the selected instruction
+You might notice that once we passed over the print string function, the screen remains unchanged. In order to see the changes on the emulator window, we must execute the "VRD" debug command (See [VGA Debugger Commands](#vga-debugger-commands) for more information).
 
 
+## More On Stepping Through Code
 
-## Exiting DOS Debug
 
+Register changes get reflected in the Register Overview area; whenever a register value changes, it gets highlighted in Yellow.
+
+
+## More on Breakpoints
+As we saw earlier, we use the "BP" debugger command followed by a pointer to set a break point.
+
+```
+BP XXXX:XXXX
+```
+
+Breakpoints will appear highlighted in red in the Code Overview area. To remove the last breakpoint, use the "BPDEL" debug command.
+
+You can list all active breakpoints with the "BPLIST" debug command. It will result in something like this:
+
+![Output Area - BPLIST](res/debug-window-bplist.png)
+
+Each breakpoint has an index number assigned to it. For removing breakpoint, use the "BPDEL" command followed by the index assigned to the breakpoint to delete.
+
+```
+BPDEL X
+```
+
+To delete all active breakpoints, use ``BPDEL *``.
+
+Alternatively, the F9 key can also be used for setting/removing breakpoints on the instructions highlighted within the Code Overview area.
 
 ## Video Debug Overlay
-This is a feature that allows you to see the current Palette alongsinde other detail in the main emulator window. To enable
+This is a feature that allows you to see the current Palette alongsinde other detail in the main emulator window. To enable it, go to the emulator window menubar and then to "Debug" -> "Video Debug Overlay".
 
-## VGA Debugging Commands
+## VGA Debugger Commands
 For some reason, the official DOSBox-X documentation makes no mention of most of these VGA commands, I had to dig through the source code just to find them. Kind of wierd that this is so hidden away, because this commands makes reading VGA/EGA register values much less of chore. Anyway, here they are:
 
 **VRD**
