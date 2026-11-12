@@ -3,23 +3,27 @@
 (Introduction, to be written)
 
 ## IMPORTANT - Preparing DOSBox-x for Debugging
-By default DOSBox-X is using the "auto" CPU configuration, which causes issues with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button), in this window select "Normal" option, then hit OK. Close the previous window by clicking on OK, then hit "Save" and "Save and Restart".
+By default DOSBox-X is using the "auto" CPU configuration, which causes issues with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button).
 
-Now the debugger should be ready to use!
+![DOSBox-X CPU Setup](res/dosbox-x-cpu-setup.png)
+
+In this window select "Normal" option, then hit OK. Close the previous window by clicking on OK, then hit "Save" and "Save and Restart". Now the debugger should be ready to use!
 
 ## Start/Stop the Debugger
 To start the debugger, you can go to the menu bar, and click "Debug" -> "Start DOSBox-x Debugger" or press Alt-Pause on your keyboard, this will pause the main emulator window while a second terminal/CMD window appears with the debugger:
 
-![Main debugger Window]()
+![Main debugger Window](res/dosbox-x-dbg-window.png)
 
 You can return to normal emulation by typing "run" and pressing Enter, or by pressing the F5 key in the debugger window, this stops the debugger and resumes the emulator. Once in normal operation, the debug window will remain open for as long as the emulator is running, though you cannot interact with the debug window unless you start the debugger again.
 
 In the Debug menu there's also something called "Debugger Option: Run Watch". If this is enabled when you try to start Debugger Mode, the debug window will update in real time while the emulator runs, though you wont be able to interact with it until you restart the debugger.
 
+![Debugger - Run Watch Mode](res/dosbox-x-run-watch.png)
+
 ## Navigating the Debugger Window
 The debugger window is separated into 4 areas; Register Overview, Data View, Code Overview and Output. When the debugger is active, you can switch between all 4 by pressing the "TAB" key, with the currently active area highlighted in green. In the Data View, Code Overview and Output areas you can scroll the selected one up or down using the arrow keys or using the "PageUp/PageDown"" keys.
 
-**IMPORTANT NOTE FOR THOSE ON LINUX:** The DOSBox-x Debugger will use whatever Terminal you have as the default, and some terminal apps might make use of keys that are required by the DOSBox Debugger, in case of any conflicts, configure your Terminal to use different keys or use a alternate terminal app. In some cases, your terminal app might appear smaller than what what the DOSBox-X Debugger needs, in that case just increase the size of the terminal window to see the full contents.
+**IMPORTANT NOTE FOR THOSE ON LINUX:** The DOSBox-x Debugger will use whatever Terminal you have as the default, and some terminal apps might make use of keys that are required by the DOSBox Debugger, in case of any conflicts, configure your Terminal to use different keys or use an alternate terminal app. In some cases, your terminal app might appear smaller than what what the DOSBox-X Debugger needs, in that case just increase the size of the terminal window to see the full contents.
 
 ## Debugger Commands
 At the very bottom of the debugger window theres a small command line we can use to perform different tasks, here we can type at any time regardless of which area is highlighted. You can see a full list of supported commands by typing "help" and pressing Enter.
