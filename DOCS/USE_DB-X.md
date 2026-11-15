@@ -71,10 +71,13 @@ As soon as this happens, the emulator will start the debugger, and now the Code 
 
 ![Output Area - MAIN.COM code](res/debug-window-code.png)
 
+We can use either the F10 key or the "0" Key to step through the code, for now, I'll suggest you to stick with F10 (You can see the differences between using the 2 keys [down below](#more-on-stepping-through-code)).
 
+Once you reach the [terminate program function (``int 21h, function AH=3Fh``)](https://www.stanislavs.org/helppc/int_21-4c.html) the debugger stops and the emulator resumes execution.
 
-You might notice that once we passed over the print string function, the screen remains unchanged. In order to see the changes on the emulator window, we must execute the "VRD" debug command (See [VGA Debugger Commands](#vga-debugger-commands) for more information).
+On the emulator window, you can exit the DEBUG command by pressing "q" and then the Enter key.
 
+With this you've learned the basics
 
 ## More On Stepping Through Code
 As mentioned earlier, stepping through can be archieved by pressing either the F10 key to step over code or the "0" key to step into code.
@@ -169,7 +172,9 @@ The SM command also allows many consecutive bytes, allowing us to write whole st
 SM 9000:0000 48 65 6C 6C 6F
 ```
 
-You'll be able to see the written string written in memory with ``d 9000:0000``
+You'll be able to see the written string written in memory with ``d 9000:0000``:
+
+![Emulator - Data view - Hello](res/debug-window-hello.png)
 
 Here's another example, writing string data directly to video memory. Lets say we wanted to print "Hello" with yellow characters on a cyan background, for this we do:
 
@@ -178,6 +183,10 @@ SM B800:0000 48 3E 65 3E 6C 3E 6C 3E 6F 3E
 ```
 
 (Each 2 bytes represent a character and its matching color, in the case of "48 3E", "48" is the ASCII character and "3E" is the color data)
+
+It resulst on this:
+
+![Emulator - Hello](res/dosbox-x-hello.png)
 
 ## Reading From Memory and Printing it the Output Area
 This can be done using the **MEMREAD** debugger command, followed by the address to read and by how many bytes to read (up to 256 max). For example, lets say I want to read a 5 character string stored at 9000:0000:
@@ -188,9 +197,7 @@ MEMREAD 9000:0000 5
 
 Then the output are will display the contents in hex:
 
-```
-DEBUG: MEMREAD 9000:0000 LEN=0005 HEX=48656C6C6F
-```
+![Output Area - memread](res/debug-window-memread.png)
 
 Now you might be wondering: "Why do this is? Isn't the Data View area good enough for vieweing memory?" Well yeah, but sometimes you might be using the Data View for observing a different region of memory and it might impractical to switch the Data View constantly between addresses. With this you can also use Output area for looking at memory. Another use niche usecase might involve playing with the VGA's Write Modes and such.
 
@@ -215,7 +222,7 @@ For some reason, the official DOSBox-X documentation makes no mention of most of
 
 **VRD** - Update Screen, might require to be executed at least 2 or 3 times to take effect.
 
-Let's say you are stepping over a function/interrupt that does something related to displaying text (for example ``int 21h, function 09h``), and as soon as it executes, the emulator window remains unchanged (so no new text appeared on screen). What happened here is that while the contents in VRAM did in fact change, the emulated screen only refreshes 70 or 60 times a second (depending on the video mode). The VRD command forces this refresh to happen.
+Let's say you are stepping over a function/interrupt that does something related to displaying text (for example [``int 21h, function 09h``](https://www.stanislavs.org/helppc/int_21-9.html)), and as soon as it executes, the emulator window remains unchanged (so no new text appeared on screen). What happened here is that while the contents in VRAM did in fact change, the emulated screen only refreshes 70 or 60 times a second (depending on the video mode). The VRD command forces this refresh to happen.
 
 **VGA MODE** - Shows the current state of the VGA video mode
 
