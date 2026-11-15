@@ -123,24 +123,89 @@ For Code Overview:
 C XXXX:XXXX
 ```
 
+For example, if we want to view the BIOS entrypoint (the first piece of code executed by the machine/emulator on most DOS systems) you can do:
+
+```
+C FFFF:0000
+```
+
 For Data View:
 
 ```
 D XXXX:XXXX
 ```
 
+For example, if we want to look at the Interrupt Vector Table, we can do:
+
+```
+D 0000:0000
+```
+
+## Set a Register to an Specific Value
+Use the **SR** debugger command followed by the register and the desired hex value:
+
+```
+SR (register) XXXX
+```
+
+For example, to set the DX register to AF37 you can do:
+
+```
+SR DX AF37
+```
+
+## Set Memory Contents to an Specific Value or Values
+Use the **SM** debugger command followed by the address to change and the byte (or bytes) to write.
+
+For example, in the regular text mode, we can write the letter "A" ("40" in hex) at the top of the screen doing:
+
+```
+SM B800:0000 40
+```
+
+The SM command also allows many consecutive bytes, allowing us to write whole strings into memory, so for example, to store a string containing "Hello", you can do:
+
+```
+SM 9000:0000 48 65 6C 6C 6F
+```
+
+You'll be able to see the written string written in memory with ``d 9000:0000``
+
+Here's another example, writing string data directly to video memory. Lets say we wanted to print "Hello" with yellow characters on a cyan background, for this we do:
+
+```
+SM B800:0000 48 3E 65 3E 6C 3E 6C 3E 6F 3E
+```
+
+(Each 2 bytes represent a character and its matching color, in the case of "48 3E", "48" is the ASCII character and "3E" is the color data)
+
+## Reading From Memory and Printing it the Output Area
+This can be done using the **MEMREAD** debugger command, followed by the address to read and by how many bytes to read (up to 256 max). For example, lets say I want to read a 5 character string stored at 9000:0000:
+
+```
+MEMREAD 9000:0000 5
+```
+
+Then the output are will display the contents in hex:
+
+```
+DEBUG: MEMREAD 9000:0000 LEN=0005 HEX=48656C6C6F
+```
+
+Now you might be wondering: "Why do this is? Isn't the Data View area good enough for vieweing memory?" Well yeah, but sometimes you might be using the Data View for observing a different region of memory and it might impractical to switch the Data View constantly between addresses. With this you can also use Output area for looking at memory. Another use niche usecase might involve playing with the VGA's Write Modes and such.
+
 ## DOS/BIOS Data Debugger Commands
 There are a handful commands that you can use for displaying the internal data values and structures on the Output area without having to meddle with the Data View area.
 
-**DOS MCBS:** Shows all of the memory control blocks in the chain.
+**DOS MCBS** - Shows all of the memory control blocks in the chain.
 
-**DOS KERN:** Shows DOS kernel memory blocks.
+**DOS KERN** - Shows DOS kernel memory blocks.
 
-**DOS XMS:** Shows XMS memory handles (eXtended Memory System).
+**DOS XMS** - Shows XMS memory handles (eXtended Memory System).
 
-**DOS EMS:** Shows EMS memory handles (Expanded Memory System).
+**DOS EMS** - Shows EMS memory handles (Expanded Memory System).
 
-**BIOS MEM:** Shows the BIOS memory blocks (typically above F000:0000)
+**BIOS MEM** - Shows the BIOS memory blocks (typically above F000:0000)
 
 ## Video Debug Overlay
 This is a feature that allows you to see the current Palette alongsinde other detail in the main emulator window. To enable it, go to the emulator window menubar and then to "Debug" -> "Video Debug Overlay".
@@ -148,21 +213,21 @@ This is a feature that allows you to see the current Palette alongsinde other de
 ## VGA Debugger Commands
 For some reason, the official DOSBox-X documentation makes no mention of most of these VGA commands, I had to dig through the source code just to find them. Kind of wierd that this is so hidden away, because these commands makes reading VGA/EGA register values much less of chore. Anyway, here they are:
 
-**VRD:** Update Screen, might require to be executed at least 2 or 3 times to take effect.
+**VRD** - Update Screen, might require to be executed at least 2 or 3 times to take effect.
 
 Let's say you are stepping over a function/interrupt that does something related to displaying text (for example ``int 21h, function 09h``), and as soon as it executes, the emulator window remains unchanged (so no new text appeared on screen). What happened here is that while the contents in VRAM did in fact change, the emulated screen only refreshes 70 or 60 times a second (depending on the video mode). The VRD command forces this refresh to happen.
 
-**VGA MODE:** Shows the current state of the VGA video mode
+**VGA MODE** - Shows the current state of the VGA video mode
 
-**VGA DACPAL:** Shows the contents of the 256 color VGA DAC Palette (1 byte per RGB channel, with a minimum value of 0 to a max value of 3Fh)
+**VGA DACPAL** - Shows the contents of the 256 color VGA DAC Palette (1 byte per RGB channel, with a minimum value of 0 to a max value of 3Fh)
 
-**VGA AC:** Shows the Attribute Controller registers and shows what colors from the DAC Palette are being used currently
+**VGA AC** - Shows the Attribute Controller registers and shows what colors from the DAC Palette are being used currently
 
-**VGA GC:** Shows the Graphics Controller registers
+**VGA GC** - Shows the Graphics Controller registers
 
-**VGA CRTC:** Shows the CRT Controller registers
+**VGA CRTC** - Shows the CRT Controller registers
 
-**VGA SEQ:** Shows the VGA Sequencer registers
+**VGA SEQ** - Shows the VGA Sequencer registers
 
-**VGA DAC:** Shows the DAC registers
+**VGA DAC** - Shows the DAC registers
 
