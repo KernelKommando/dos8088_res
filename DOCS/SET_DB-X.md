@@ -69,3 +69,15 @@ Here's a funky little workaround I came up with: a simple [``dos`` bash script](
 
 **NOTE:** As of November 11, 2026, some versions of DOSBox-X have issues mounting directories with special characters (like for example "~/Público/"), so be sure to run ``dos`` within a directory with no special characters on its path.
 
+## Potential Issues and Workarounds
+Here's a list of potential issues that might arise when using DOSBox-X on any OS.
+
+### Crakling audio
+This could be the result of 2 things: either your computer is too slow to run DOSBox-X at full speed or your audio buffer is too small. In any case, you can go to Main -> Configuration Tool -> Mixer, then in the "blocksize" field replace the default value (1024) with a larger one (2048, for example):
+
+![DOSBox-X Mixer Setup](res/dosbox-x-mixer-setup.png)
+
+Click on "OK", then hit "Save..." and "Save and Restart". Note that doing this might increase audio latency with most games.
+
+
+

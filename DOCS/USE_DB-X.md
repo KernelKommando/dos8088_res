@@ -14,7 +14,7 @@ To start the debugger, you can go to the menu bar, and click "Debug" -> "Start D
 
 ![Main debugger Window](res/dosbox-x-dbg-window.png)
 
-You can return to normal emulation by typing "run" and pressing Enter, or by pressing the F5 key in the debugger window, this stops the debugger and resumes the emulator. Once in normal operation, the debug window will remain open for as long as the emulator is running, though you cannot interact with the debug window unless you start the debugger again.
+You can return to normal emulation by typing **RUN** and pressing Enter, or by pressing the F5 key in the debugger window, this stops the debugger and resumes the emulator. Once in normal operation, the debug window will remain open for as long as the emulator is running, though you cannot interact with the debug window unless you start the debugger again.
 
 In the Debug menu there's also something called "Debugger Option: Run Watch". If this is enabled when you try to start Debugger Mode, the debug window will update in real time while the emulator runs, though you wont be able to interact with it until you restart the debugger.
 
@@ -55,7 +55,7 @@ Then we press "u" and then Enter, something like this will show up:
 
 The first line displayed (highlighted in red) has the pointer in memory to where the program is located (in this case ``0DF4:0100``). Now with this information in hand, lets start the debugger.
 
-On the debug window, we can *set a breakpoint* with the "BP" command followed by the pointer.  We want to set a breakpoint where the program starts, so we execute the following command:
+On the debug window, we can *set a breakpoint* with the "BP" command followed by the pointer.  We want to set a breakpoint where the program starts, so here we execute the following command:
 
 ```
 BP 0DF4:0100
@@ -77,7 +77,7 @@ Once you reach the [terminate program function (``int 21h, function AH=3Fh``)](h
 
 On the emulator window, you can exit the DEBUG command by pressing "q" and then the Enter key.
 
-With this you've learned the basics
+With this you've learned the basics! Now let's dive into more detail...
 
 ## More On Stepping Through Code
 As mentioned earlier, stepping through can be archieved by pressing either the F10 key to step over code or the "0" key to step into code.
@@ -97,7 +97,7 @@ BP XXXX:XXXX
 
 Once set, these breakpoints will appear highlighted in red in the Code Overview area.
 
-You can also use the **BPM** debugger command set a memory breakpoint in a very similar manner, use this to detect memory writes ti an specific memory location:
+You can also use the **BPM** debugger command set a memory breakpoint in a very similar manner, use this to detect memory writes to an specific memory location:
 
 ```
 BPM XXXX:XXXX
@@ -172,7 +172,7 @@ The SM command also allows many consecutive bytes, allowing us to write whole st
 SM 9000:0000 48 65 6C 6C 6F
 ```
 
-You'll be able to see the written string written in memory with ``d 9000:0000``:
+You'll be able to see the written string written in memory with ``D 9000:0000``:
 
 ![Emulator - Data view - Hello](res/debug-window-hello.png)
 
@@ -188,7 +188,7 @@ It resulst on this:
 
 ![Emulator - Hello](res/dosbox-x-hello.png)
 
-## Reading From Memory and Printing it the Output Area
+## Reading a Memory Region and Printing its Contents on the Output Area
 This can be done using the **MEMREAD** debugger command, followed by the address to read and by how many bytes to read (up to 256 max). For example, lets say I want to read a 5 character string stored at 9000:0000:
 
 ```
@@ -215,7 +215,9 @@ There are a handful commands that you can use for displaying the internal data v
 **BIOS MEM** - Shows the BIOS memory blocks (typically above F000:0000)
 
 ## Video Debug Overlay
-This is a feature that allows you to see the current Palette alongsinde other detail in the main emulator window. To enable it, go to the emulator window menubar and then to "Debug" -> "Video Debug Overlay".
+This is a feature that allows you to see the current VGA/EGA Palette alongsinde other detail within the main emulator window. To enable it, go to the emulator window menubar and then to "Debug" -> "Video Debug Overlay".
+
+![Main debugger Window](res/dosbox-x-video-overlay.png)
 
 ## VGA Debugger Commands
 For some reason, the official DOSBox-X documentation makes no mention of most of these VGA commands, I had to dig through the source code just to find them. Kind of wierd that this is so hidden away, because these commands makes reading VGA/EGA register values much less of chore. Anyway, here they are:
