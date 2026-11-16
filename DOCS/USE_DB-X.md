@@ -21,19 +21,19 @@ In the Debug menu there's also something called "Debugger Option: Run Watch". If
 ![Debugger - Run Watch Mode](res/dosbox-x-run-watch.png)
 
 ## Navigating the Debugger Window
-The debugger window is separated into 4 areas; Register Overview, Data View, Code Overview and Output. When the debugger is active, you can switch between all 4 by pressing the "TAB" key, with the currently active area highlighted in green. In the Data View, Code Overview and Output areas you can scroll the selected one up or down using the arrow keys or using the "PageUp/PageDown"" keys.
+The debugger window is separated into 4 areas; Register Overview, Data View, Code Overview and Output. When the debugger is active, you can switch between all 4 by pressing the "TAB" key, with the currently active area highlighted in green. In the Data View, Code Overview and Output areas you can scroll the selected one up or down using the arrow keys or using the "PageUp/PageDown" keys.
 
 **IMPORTANT NOTE FOR THOSE ON LINUX:** The DOSBox-x Debugger will use whatever Terminal you have as the default, and some terminal apps might make use of keys that are required by the DOSBox Debugger, in case of any conflicts, configure your Terminal to use different keys or use an alternate terminal app. In some cases, your terminal app might appear smaller than what what the DOSBox-X Debugger needs, in that case just increase the size of the terminal window to see the full contents.
 
 ## Debugger Commands
-At the very bottom of the debugger window theres a small command line we can use to perform different tasks, here we can type at any time regardless of which area is highlighted. You can see a full list of supported commands by typing "help" and pressing Enter.
+At the very bottom of the debugger window theres a small command line we can use to perform different tasks, here we can type at any time regardless of which area is highlighted. You can see a full list of supported commands by typing **HELP** and pressing Enter.
 
 I know, the amount of commands looks overwhelming, but dont worry, as we'll see later, you only need a handful most of the time.
 
 Another important thing to remember is that the debugger keeps a record of all the commands you executed, you can cycle through this history by pressing the F3/F4 keys.
 
 ## Debugging a Simple DOS Program
-In this section we're goin to get the hang of how to work with the debugger, for this let's try a simple exercise:
+In this section we're going to get the hang of how to work with the debugger, for this let's try a simple exercise:
 
  1. Find the entry point for a DOS program loaded in memory
  2. Set a breakpoint
@@ -53,7 +53,7 @@ Then we press "u" and then Enter, something like this will show up:
 
 ![DOS DEBUG "U" Command](res/dos-dbg-ucommand.png)
 
-The first line displayed (highlighted in red) has the pointer in memory to where the program is located (in this case ``0DF4:0100``). Now with this information in hand, lets start the debugger.
+The first line has the pointer in memory to where the program is located (in this case ``0DF4:0100``). Now with this information in hand, lets start the debugger.
 
 On the debug window, we can *set a breakpoint* with the "BP" command followed by the pointer.  We want to set a breakpoint where the program starts, so here we execute the following command:
 
@@ -71,7 +71,7 @@ As soon as this happens, the emulator will start the debugger, and now the Code 
 
 ![Output Area - MAIN.COM code](res/debug-window-code.png)
 
-We can use either the F10 key or the "0" Key to step through the code, for now, I'll suggest you to stick with F10 (You can see the differences between using the 2 keys [down below](#more-on-stepping-through-code)).
+We can use either the F10 key or the "0" Key to step through the code. For now, I'll suggest you to stick with F10 (You can see the differences between using the 2 keys [down below](#more-on-stepping-through-code)).
 
 Once you reach the [terminate program function (``int 21h, function AH=3Fh``)](https://www.stanislavs.org/helppc/int_21-4c.html) the debugger stops and the emulator resumes execution.
 
@@ -158,7 +158,7 @@ SR DX AF37
 ```
 
 ## Set Memory Contents to an Specific Value or Values
-Use the **SM** debugger command followed by the address to change and the byte (or bytes) to write.
+Use the **SM** debugger command followed by the address to change and the byte (or bytes) to write. The data to write must be typed in hexadecimal.
 
 For example, in the regular text mode, we can write the letter "A" ("40" in hex) at the top of the screen doing:
 
@@ -166,7 +166,7 @@ For example, in the regular text mode, we can write the letter "A" ("40" in hex)
 SM B800:0000 40
 ```
 
-The SM command also allows many consecutive bytes, allowing us to write whole strings into memory, so for example, to store a string containing "Hello", you can do:
+The SM command also allows you to write many consecutive bytes, with this it's possible to write whole strings into memory. So, for example, to store a string containing "Hello", you can do:
 
 ```
 SM 9000:0000 48 65 6C 6C 6F
@@ -220,7 +220,7 @@ This is a feature that allows you to see the current VGA/EGA Palette alongsinde 
 ![Main debugger Window](res/dosbox-x-video-overlay.png)
 
 ## VGA Debugger Commands
-For some reason, the official DOSBox-X documentation makes no mention of most of these VGA commands, I had to dig through the source code just to find them. Kind of wierd that this is so hidden away, because these commands makes reading VGA/EGA register values much less of chore. Anyway, here they are:
+For some reason, the official DOSBox-X documentation makes no mention of most of these VGA commands, I had to dig through the source code just to find them. Kind of weird that this is so hidden away, because these commands makes reading VGA/EGA register values much less of chore. Anyway, here they are:
 
 **VRD** - Update Screen, might require to be executed at least 2 or 3 times to take effect.
 
