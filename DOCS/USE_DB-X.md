@@ -28,7 +28,13 @@ The debugger window is separated into 4 areas; Register Overview, Data View, Cod
 ## Debugger Commands
 At the very bottom of the debugger window theres a small command line we can use to perform different tasks, here we can type at any time regardless of which area is highlighted. You can see a full list of supported commands by typing **HELP** and pressing Enter.
 
-I know, the amount of commands looks overwhelming, but dont worry, as we'll see later, you only need a handful most of the time.
+![Debugger - Help Command](res/debug-window-help.png)
+
+When a debugger command is issued, it's result gets printed in the Output area. If the output of the command is much larger than the debug window's Output area, then you'll be prompted either press Enter to keep listing a chunk of the command output or to press "Q" to display everything all at once.
+
+![Debugger - Help Command](res/debug-window-helplist.png)
+
+I know, the amount of commands supported by the debugger is overwhelming, but dont worry, we can just ignore the most of specilized commands as you'll only need a handful most of the time.
 
 Another important thing to remember is that the debugger keeps a record of all the commands you executed, you can cycle through this history by pressing the F3/F4 keys.
 
