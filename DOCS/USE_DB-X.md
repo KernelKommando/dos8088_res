@@ -67,7 +67,7 @@ We'll get the following message in the Output area:
 
 We can then press F5 key to resume emulation. On the emulator window, we can press "g" and Enter, to start MAIN.COM.
 
-As soon as this happens, the emulator will start the debugger, and now the Code Overview will automatically show us the entrypoint to the program, and from here we can *step through the code*.
+As soon as this happens, the emulator will start the debugger, and now the Code Overview will automatically show us the entrypoint to the program, and from here we can *step through the code*. In the Code Overview, the line highlighted in green is the current CPU instruction to execute.
 
 ![Output Area - MAIN.COM code](res/debug-window-code.png)
 
@@ -96,6 +96,8 @@ BP XXXX:XXXX
 ```
 
 Once set, these breakpoints will appear highlighted in red in the Code Overview area.
+
+![Code Overview - Breakpoint in Red](res/debug-window-bpred.png)
 
 You can also use the **BPM** debugger command set a memory breakpoint in a very similar manner, use this to detect memory writes to an specific memory location:
 
@@ -199,7 +201,7 @@ Then the output are will display the contents in hex:
 
 ![Output Area - memread](res/debug-window-memread.png)
 
-Now you might be wondering: "Why do this is? Isn't the Data View area good enough for vieweing memory?" Well yeah, but sometimes you might be using the Data View for observing a different region of memory and it might impractical to switch the Data View constantly between addresses. With this you can also use Output area for looking at memory. Another use niche usecase might involve playing with the VGA's Write Modes and such.
+Now you might be wondering: "Why do this? Isn't the Data View area good enough for vieweing memory?" Well yeah, but sometimes you might be using the Data View for observing a different region of memory and it might impractical to switch the Data View constantly between addresses. With this you can also use Output area for looking at memory. Another use niche usecase might involve playing with the VGA's Write Modes and such.
 
 ## DOS/BIOS Data Debugger Commands
 There are a handful commands that you can use for displaying the internal data values and structures on the Output area without having to meddle with the Data View area.
