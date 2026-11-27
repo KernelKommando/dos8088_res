@@ -1,4 +1,4 @@
-# How to Setup JWasm in my System?
+# How to Setup JWasm Assembler in my System?
 All of the samples contain both a batch script (for Windows/DOS) and a bash script (for linux) to make the assembly easy and fast. However for this to work, you must ensure that (1) JWasm is installed in your system and (2) that its location is available in your PATH variable.
 
 ## Setting Up JWasm on Windows 98/Me (Work on DOS too)
