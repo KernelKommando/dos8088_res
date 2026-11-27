@@ -215,7 +215,7 @@ Then the output are will display the contents in hex:
 
 ![Output Area - memread](res/debug-window-memread.png)
 
-Now you might be wondering: "Why do this? Isn't the Data View area good enough for vieweing memory?" Well yeah, but sometimes you might be using the Data View for observing a different region of memory and it might impractical to switch the Data View constantly between addresses. With this you can also use Output area for looking at memory. Another use niche usecase might involve playing with the VGA's Write Modes and such.
+Now you might be wondering: "Why do this? Isn't the Data View area good enough for vieweing memory?" Well yeah, but sometimes you might be using the Data View for observing a different region of memory and it might impractical to switch the Data View constantly between addresses; with this you also can use Output area as an additional way to look at memory contents. Another use niche usecase might involve playing with the VGA's Write Modes and such.
 
 ## DOS/BIOS Data Debugger Commands
 There are a handful commands that you can use for displaying the internal data values and structures on the Output area without having to meddle with the Data View area.
