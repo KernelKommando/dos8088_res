@@ -1,7 +1,7 @@
 # How to use the DOSBox-X Debugger?
 I know that working with DOS applications in 8086 assembly might seem very scary at first (I actively avoided it for years!), but once you learn how to use the DOSBox-X Debugger and integrate it in your workflow, things will get much easier and programming becomes a lot more fun, I promise :)
 
-Note that while the DOSBox-x Debugger can also be used for Protected Mode software, this guide in particular focuses on *Real Mode DOS applications only.* Once you dominate real mode debugging you can then start playing with Protected Mode debugging. Protected Mode is a headscratcher anyway, so is always better to start with the basics.
+Note that while the DOSBox-x Debugger can also be used for Protected Mode software, this guide in particular focuses on *Real Mode DOS applications only.* Once you dominate Real Mode debugging you can then start playing with Protected Mode debugging. Protected Mode is a headscratcher anyway, so is always better to start with the basics.
 
 ## IMPORTANT - Preparing DOSBox-x for Debugging
 By default DOSBox-X is using the "auto" CPU configuration, which causes issues with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button).
@@ -9,6 +9,11 @@ By default DOSBox-X is using the "auto" CPU configuration, which causes issues w
 ![DOSBox-X CPU Setup](res/dosbox-x-cpu-setup.png)
 
 In this window select "Normal" option, then hit OK. Close the previous window by clicking on OK, then hit "Save" and "Save and Restart". Now the debugger should be ready to use!
+
+## IMPORTANT - A Few Notes on Function Keys
+The DOSBox-X Debugger uses functions keys a LOT (So F1, F2, F3... all the way up to F12), in some laptops/keyboards the function key behavior can only be accessed by pressing the **Fn key + the function key** so that it doesnt trigger the multimedia key (like mute, volume up, volume down and so on).
+
+If this gets anoying, consider changing you system configuration so that that Function Keys get priority over multimedia shortcuts (or better yet: *get a full size keyboard*).
 
 ## Start/Stop the Debugger
 To start the debugger, you can go to the menu bar, and click "Debug" -> "Start DOSBox-x Debugger" or press Alt-Pause on your keyboard, this will pause the main emulator window while a second terminal/CMD window appears with the debugger:
