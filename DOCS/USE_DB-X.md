@@ -51,7 +51,7 @@ In this section we're going to get the hang of how to work with the debugger, fo
  2. Set a breakpoint
  3. Step through it's code
 
-We'll be using MAIN.COM from [here](https://github.com/KernelKommando/jwasm_samples/tree/main/EXAMPLES/COM).
+We'll be using MAIN.COM from [here](https://github.com/KernelKommando/dos8088_res/tree/main/EXAMPLES/COM).
 
 For this we need to get into a small tangent (I promise this is relevant). So, classic MS-DOS has a built in DEBUG command, and of course DOSBox-X also has it's own equivalent. With this tool we can *find where our target program is being loaded in memory*.
 
