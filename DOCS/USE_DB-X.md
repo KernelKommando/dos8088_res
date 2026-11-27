@@ -1,7 +1,7 @@
 # How to use the DOSBox-X Debugger?
 I know that working with DOS applications in 8086 assembly might seem very scary at first (I actively avoided it for years!), but once you learn how to use the DOSBox-X Debugger and integrate it in your workflow, things will get much easier and programming becomes a lot more fun, I promise :)
 
-Note that while the DOSBox-x Debugger can also be used for Protected Mode software, this guide in particular focuses on *Real Mode DOS applications only.* Once you dominate Real Mode debugging you can then start playing with Protected Mode debugging. Protected Mode is a headscratcher anyway, so is always better to start with the basics.
+Note that while the DOSBox-x Debugger is a *full system debugger* that can even be used for Protected Mode software, this guide in particular focuses on *Real Mode DOS applications only.* Once you dominate Real Mode debugging you can then start playing with Protected Mode debugging. Protected Mode is a headscratcher anyway, so is always better to start with the basics.
 
 ## IMPORTANT - Preparing DOSBox-x for Debugging
 By default DOSBox-X is using the "auto" CPU configuration, which causes issues with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button).
@@ -51,7 +51,7 @@ In this section we're going to get the hang of how to work with the debugger, fo
  2. Set a breakpoint
  3. Step through it's code
 
-We'll be using MAIN.COM from [here](https://github.com/KernelKommando/dos8088_res/tree/main/EXAMPLES/COM).
+We'll be using MAIN.COM from [here](https://github.com/KernelKommando/dos8088_res/tree/main/EXAMPLES/COM). Make sure you have [assembled into a COM file first](SETJWASM.md#assembling-an-example-program).
 
 For this we need to get into a small tangent (I promise this is relevant). So, classic MS-DOS has a built in DEBUG command, and of course DOSBox-X also has it's own equivalent. With this tool we can *find where our target program is being loaded in memory*.
 

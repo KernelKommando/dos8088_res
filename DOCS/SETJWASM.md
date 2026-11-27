@@ -39,7 +39,7 @@ Now it should look like this:
 ```
 Once you apply the changes you should be able to run JWasm from any CMD/Powershell window.
 
-## On Linux 
+## Setting Up JWasm on Linux
 JWasm is not available in binary form, and you must compile it from source, fortunately this is simple to do, in a terminal you can do:
 
  1. Clone the repo (this will place a new JWasm directory in the current directory on your terminal instance.)
@@ -62,7 +62,7 @@ cp jwasm ~/.local/bin/
 Log out and log in to make sure JWasm is available in all terminal instances, open another terminal instance and type ``jwasm`` to see if it works. You can then now delete the JWasm directory if you wish.
 
 ## Assembling an Example Program
-Once everything is set up, we can try to assemble one of the included examples, for example the one located [here](https://github.com/KernelKommando/dos8088_res/tree/main/EXAMPLES/COM).
+Once JWasm is fully set up, we can try to assemble one of the included examples, for example the one located [here](https://github.com/KernelKommando/dos8088_res/tree/main/EXAMPLES/COM).
 
  - Download the ASM file, and the build script (``BUILD.BAT`` for Windows/DOS or ``build.sh`` for linux[^1]). Make sure both files are in the same folder
  - Run the script, and a COM executable should appear in the same folder
