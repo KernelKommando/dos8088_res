@@ -2,7 +2,7 @@
 This is a simple boot sector code exampĺe that displays a small message on screen and halts the system.
 
 ## How to assemble this example with JWasm?
-Assuming that JWasm is already set up in your system's PATH variable, run:
+Assuming that [JWasm is already set up](https://github.com/KernelKommando/dos8088_res/blob/main/DOCS/SETJWASM.md) in your system's PATH variable, run:
 
 ```
 jwasm -Zm -bin BOOT.ASM
