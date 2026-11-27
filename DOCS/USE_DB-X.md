@@ -1,7 +1,7 @@
 # How to use the DOSBox-X Debugger?
-I know that making a DOS application in assembly might seem very scary at first (I actively avoided it for years!), but once you learn how to use the DOSBox-X Debugger and integrate it in your workflow, things will get much much clearer and programming becomes a lot more fun, I promise :)
+I know that working with DOS applications in 8086 assembly might seem very scary at first (I actively avoided it for years!), but once you learn how to use the DOSBox-X Debugger and integrate it in your workflow, things will get much easier and programming becomes a lot more fun, I promise :)
 
-Note that while the DOSBox-x Debugger can also be used for Protected Mode software, this guide in particular focuses on *Real Mode DOS applications only.* Once you dominate real mode debugging you can then start playing with Protected Mode debugging. Protected Mode is a headscratcher, so is always better to start with the basics.
+Note that while the DOSBox-x Debugger can also be used for Protected Mode software, this guide in particular focuses on *Real Mode DOS applications only.* Once you dominate real mode debugging you can then start playing with Protected Mode debugging. Protected Mode is a headscratcher anyway, so is always better to start with the basics.
 
 ## IMPORTANT - Preparing DOSBox-x for Debugging
 By default DOSBox-X is using the "auto" CPU configuration, which causes issues with debugging. To prevent this, open DOSBox-X and go to Main -> Configuration Tool -> CPU -> core (hit the "..." button).
@@ -31,13 +31,13 @@ At the very bottom of the debugger window theres a small command line we can use
 
 ![Debugger - Help Command](res/debug-window-help.png)
 
-When a debugger command is issued, it's result gets printed in the Output area. If the output of the command is much larger than the debug window's Output area, then you'll be prompted either press Enter to keep listing a chunk of the command output or to press "Q" to display everything all at once.
+When a debugger command is issued, its result gets printed in the Output area. If the output of the command is much larger than the debug window's Output area, then you'll be prompted either press Enter to keep listing a chunk of the command output or to press "Q" to display everything all at once.
 
 ![Debugger - Help Command](res/debug-window-helplist.png)
 
 I know, the amount of commands supported by the debugger is overwhelming, but dont worry, we can just ignore the most of specilized commands as you'll only need a handful most of the time.
 
-Another important thing to remember is that the debugger keeps a record of all the commands you executed, you can cycle through this history by pressing the F3/F4 keys.
+Another important thing to remember is that the debugger keeps a record of all the commands you executed, you can cycle through this history by pressing the F3/F4 keys, this will save you time writing commands!
 
 ## Debugging a Simple DOS Program
 In this section we're going to get the hang of how to work with the debugger, for this let's try a simple exercise:
@@ -62,7 +62,7 @@ Then we press "u" and then Enter, something like this will show up:
 
 The first line has the pointer in memory to where the program is located (in this case ``0DF4:0100``). Now with this information in hand, lets start the debugger.
 
-On the debug window, we can *set a breakpoint* with the "BP" command followed by the pointer.  We want to set a breakpoint where the program starts, so here we execute the following command:
+What we want is to make the debugger detect our application entrypoint as soon as it starts executing. For this, on the debug window, we can *set a breakpoint* with the "BP" command followed by the pointer.  We want to set a breakpoint where the program starts, so here we execute the following command:
 
 ```
 BP 0DF4:0100
@@ -74,24 +74,26 @@ We'll get the following message in the Output area:
 
 We can then press F5 key to resume emulation. On the emulator window, we can press "g" and Enter, to start MAIN.COM.
 
+![DOS DEBUG "G" Command](res/dos-dbg-gcommand.png)
+
 As soon as this happens, the emulator will start the debugger, and now the Code Overview will automatically show us the entrypoint to the program, and from here we can *step through the code*. In the Code Overview, the line highlighted in green is the current CPU instruction to execute.
 
 ![Output Area - MAIN.COM code](res/debug-window-code.png)
 
 We can use either the F10 key or the "0" Key to step through the code. For now, I'll suggest you to stick with F10 (You can see the differences between using the 2 keys [down below](#more-on-stepping-through-code)).
 
-Once you reach the [terminate program function (``int 21h, function AH=3Fh``)](https://www.stanislavs.org/helppc/int_21-4c.html) the debugger stops and the emulator resumes execution.
+You can keep pressing F10 until you reach the [terminate program function (``int 21h, function AH=3Fh``)](https://www.stanislavs.org/helppc/int_21-4c.html), here the debugger stops and the emulator resumes execution.
 
-On the emulator window, you can exit the DEBUG command by pressing "q" and then the Enter key.
+On the emulator window, you can exit the DEBUG command by pressing "q" and then the Enter key, this will put you back to the regular DOS C:\ prompt.
 
 With this you've learned the basics! Now let's dive into more detail...
 
 ## More On Stepping Through Code
-As mentioned earlier, stepping through can be archieved by pressing either the F10 key to step over code or the "0" key to step into code.
+As mentioned earlier, stepping through can be archieved by pressing either the F10 key to step over code or the "0" (zero) key to step into code.
 
 **Stepping Into Code** means that the you'll be following the code even inside of a function call or interrupt, while **Stepping Over Code** executes said function without following its code and simply moves to the next instruction.
 
-**One important detail**: if there's text written in the debugger command line you won't be able to press "0" to step into code, you must first clear that line so that you can make use of the "0" key again (kinda janky, isn't it?).
+**One important detail**: you won't be able to press "0" to step into code if there's text written in the debugger command line, so you must first clear that line so that you can make use of the "0" key again (kinda janky, isn't it?).
 
 Register changes get reflected in the Register Overview area; whenever a instruction changes a register value, it gets highlighted in Yellow unless it returns back to its original value. This is very useful for figuring out if a function or any other piece of code is destroying previously stored values in the registers.
 
