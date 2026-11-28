@@ -85,7 +85,7 @@ As soon as this happens, the emulator will start the debugger, and now the Code 
 
 ![Output Area - MAIN.COM code](res/debug-window-code.png)
 
-We can use either the F10 key or the "0" Key to step through the code. For now, I'll suggest you to stick with F10 (You can see the differences between using the 2 keys [down below](#more-on-stepping-through-code)).
+We can use either the F10 key or the "0" (zero) key to step through the code. For now, I'll suggest you to stick with F10 (You can see the differences between using the 2 keys [down below](#more-on-stepping-through-code)).
 
 You can keep pressing F10 until you reach the [terminate program function (``int 21h, function AH=3Fh``)](https://www.stanislavs.org/helppc/int_21-4c.html), here the debugger stops and the emulator resumes execution.
 
@@ -96,9 +96,9 @@ With this you've learned the basics! Now let's dive into more detail...
 ## More On Stepping Through Code
 As mentioned earlier, stepping through can be archieved by pressing either the F10 key to step over code or the "0" (zero) key to step into code.
 
-**Stepping Into Code** means that the you'll be following the code even inside of a function call or interrupt, while **Stepping Over Code** executes said function without following its code and simply moves to the next instruction.
+**Stepping Into Code** means that the you'll be following the code even inside of a function call or interrupt, while **Stepping Over Code** executes said function without following its code and simply moves to the next instruction. **In a nutshell:** *Use F10 to Step Over Code and the "0" (zero) key to Step Into Code.*
 
-**One important detail**: you won't be able to press "0" to step into code if there's text written in the debugger command line, so you must first clear that line so that you can make use of the "0" key again (kinda janky, isn't it?).
+**One important detail**: you won't be able to press the "0" (zero) key to step into code if there's text written in the debugger command line, so you must first clear that line so that you can make use of the "0" (zero) key again (kinda janky, isn't it?).
 
 Register changes get reflected in the Register Overview area; whenever a instruction changes a register value, it gets highlighted in Yellow unless it returns back to its original value. This is very useful for figuring out if a function or any other piece of code is destroying previously stored values in the registers.
 
@@ -160,6 +160,18 @@ For example, if we want to look at the Interrupt Vector Table, we can do:
 D 0000:0000
 ```
 
+It also possible to specify registers pairs instead of pointers. For example, if I want to display where in memory the stack is currently pointing to, we do:
+
+```
+D SS:SP
+```
+
+You even combine register and offset, let's say we want to see the code at the begining of the current code segment, in that can case we can do:
+
+```
+C CS:0000
+```
+
 ## Set a Register to an Specific Value
 Use the **SR** debugger command followed by the register and the desired hex value:
 
@@ -200,7 +212,7 @@ SM B800:0000 48 3E 65 3E 6C 3E 6C 3E 6F 3E
 
 (Each 2 bytes represent a character and its matching color, in the case of "48 3E", "48" is the ASCII character and "3E" is the color data)
 
-It resulst on this:
+It results on this:
 
 ![Emulator - Hello](res/dosbox-x-hello.png)
 
@@ -224,7 +236,9 @@ There are a handful commands that you can use for displaying the internal data v
 
 ![Output Area - dos mcbs](res/debug-window-mcbs.png)
 
-The first column shows the MCBs, second column is the size of the MCB in blocks, the third is the PSP and the last column is the associated program to said MCB.
+The first column shows the MCBs segment, second column is the size of the MCB in bytes, the third is the associated PSP segment and the last column is the associated program to said MCB. You can view the contents of an specific MCB or PSP data structure using the [Code Overview / Data View](#displaying-an-specific-location-in-memory-in-code-overview--data-view) commands.
+
+Following the example in the image above, if we want to see the PSP contents of the program called "MAIN" (which its PSP is located at segment 0DF4h), use the debugger command: ``D 0DF4:0000``.
 
 **DOS KERN** - Shows DOS kernel memory blocks.
 
