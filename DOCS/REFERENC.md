@@ -25,7 +25,7 @@
 ### DOS Data Structures
  - [Quick Overview on DOS PSPs (Program Segment Prefixes)](DOSPSP.md)
  - [PSP - DOS Program Segment Prefix Layout](https://web.archive.org/web/20260204021910/https://www.stanislavs.org/helppc/program_segment_prefix.html)
- - [MCB - DOS Memory Control Block Format] (https://web.archive.org/web/20261105192858/https://stanislavs.org/helppc/memory_control_block.html)
+ - [MCB - DOS Memory Control Block Format](https://web.archive.org/web/20261105192858/https://stanislavs.org/helppc/memory_control_block.html)
  - [Commands for Viewing DOS Data Structures in DOSBox-X Debugger](USE_DB-X.md#dosbios-data-debugger-commands)
  - [Notes on the format of DOS .EXE files:](https://web.archive.org/web/20240430141839/https://www.tavi.co.uk/phobos/exeformat.html) Explains the internal structure MS-DOS EXE files.
 
@@ -38,8 +38,8 @@
  - [The 8088 Memory Map explained by Trixter/The OldskoolPC](https://youtu.be/qw2bNJ_NL50?t=691)
 
 ### Programming the Video Card (VGA/EGA)
- - [INT 10 - Video BIOS Services:](https://web.archive.org/web/20261101101447/https://www.stanislavs.org/helppc/int_10.html) Quick reference for the BIOS Video Functions.
- - [CGA/EGA Default 16 Color Palette File (GPL):] Load this file into your favorite image editor to make your own custom 16 color graphics!
+ - [Video BIOS Services (int 10h):](https://web.archive.org/web/20261101101447/https://www.stanislavs.org/helppc/int_10.html) Quick reference for the BIOS Video Functions.
+ - [CGA/EGA Default 16 Color Palette File (GPL):](https://lospec.com/palette-list/default-ega-16-color-palette-rejected-5xC7.gpl) Load this file into your favorite image editor to make your own custom 16 color graphics!
  - [Double Buffering Animation using Mode 13h (320x200x256):](https://web.archive.org/web/20171213050819/https://lordgalbalan.tripod.com/s_Homepage_Tutorial.htm) Example of a simple Mode 13h graphics engine using mode 13h, example code written in C.
  - [Colors, Palette manipulation:](https://web.archive.org/web/20230602034306/http://joco.homeserver.hu/vgalessons/lesson6.html) How to manipulate the 256 color VGA palette, with example code written in C.
  - [Planet X3's Video Routines:](https://github.com/planet-x3/px3_ose/tree/master/src/video) Includes CGA, EGA, VGA and much more!

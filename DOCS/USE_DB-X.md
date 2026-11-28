@@ -220,7 +220,11 @@ Now you might be wondering: "Why do this? Isn't the Data View area good enough f
 ## DOS/BIOS Data Debugger Commands
 There are a handful commands that you can use for displaying the internal data values and structures on the Output area without having to meddle with the Data View area.
 
-**DOS MCBS** - Shows all of the memory control blocks, their size and associated PSPs (Program Segment Prefixes). The first column shows the MCBs, second column is the size of the MCB in blocks, the third is the PSP and the last column is the associated program to said MCB.
+**DOS MCBS** - Shows all of the memory control blocks, their size and associated PSPs (Program Segment Prefixes).
+
+![Output Area - dos mcbs](res/debug-window-mcbs.png)
+
+The first column shows the MCBs, second column is the size of the MCB in blocks, the third is the PSP and the last column is the associated program to said MCB.
 
 **DOS KERN** - Shows DOS kernel memory blocks.
 
