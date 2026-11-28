@@ -8,7 +8,9 @@ Assuming that [JWasm is already set up](https://github.com/KernelKommando/dos808
 jwasm -Zm -bin BOOT.ASM
 ```
 
-## How to Test It?
+The result is a file called MAIN.BIN. You can test this binary by loading it as a floppy disk image in DOSBox-X: On the menubar, go to "Drive" -> "A" -> "Boot from disk image", then select the MAIN.BIN file.
+
+## What About Making a Booteable CD Image?
 You can try generating a CD ISO Image with ```mkisofs``` and bundling the BIN into it.
 
  0. Make sure you have ``mkisofs`` installed in your system, this is a command line tool available in the repositories of most Linux distros. There are some versions for Windows as well.
@@ -21,7 +23,7 @@ You can try generating a CD ISO Image with ```mkisofs``` and bundling the BIN in
 mkisofs -no-emul-boot -b BOOT.BIN -V LABEL -output ./boot_cd.iso ./cd_files
 ```
 
- 3. Set up a VirtualBox VM with no hard disk image, mount the CD image and reboot the VM.
+ 3. Now you can set up a VirtualBox VM with no hard disk image, mount the CD image and reboot the VM.
 
 ## Notes on Boot Sector Binaries
 

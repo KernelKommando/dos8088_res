@@ -10,7 +10,10 @@ main proc
     pop ds
     mov si, OFFSET notify
     call printDSSI
-    hlt
+
+    halt:
+        hlt
+    jmp halt
 
     ; Strings
     notify db "Invalid system disk, disconnect media and reboot your machine.",0
@@ -36,7 +39,7 @@ _endOfCode:
 
 ; I dont know how to pad the file properly, so for now well try to increase or
 ; reduce the padding number until the BIN file is 512 bytes
-Padding EQU 99
+Padding EQU 101
 db (510-(Padding-12)) dup (0)
 dw 0AA55h
 
