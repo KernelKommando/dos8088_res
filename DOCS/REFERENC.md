@@ -1,4 +1,4 @@
-# IBM PC/MS-DOS/x86 Programmer's Reference
+# 8086/MS-DOS/IBM PC Programmer's Reference
 
 ## 8088/8086 Assembly
 ### Quick Reference
@@ -46,7 +46,7 @@
  - [FREEVGA Chipset Reference:](https://web.archive.org/web/20240226012640/http://www.osdever.net/FreeVGA/vga/vga.htm) Excellent quick reference for VGA registers.
  - [DOSBox-X VGA Debugger Commands:](USE_DB-X.md#video-debug-overlay) Use these commands to simplify debugging your own graphics routines.
  - [How To Switch Modes Without BIOS:](https://web.archive.org/web/20231002050347/http://files.osdev.org/mirrors/geezer/osd/graphics/modes.c) Diferent routines for switching video modes without BIOS interrupts, code written in C.
- - [Commander Keen's Adaptive Tile Refresh:](https://web.archive.org/web/20260320122534/https://fabiensanglard.net/ega/) Implementation datails on how the Commander Keen series managed excellent performance on EGA cards.
+ - [Commander Keen's Adaptive Tile Refresh:](https://web.archive.org/web/20230727185033/https://fabiensanglard.net/ega/) Implementation datails on how the Commander Keen series managed excellent performance on EGA cards.
  - [VGA Mode X and how it helps games:](https://youtu.be/9JNnFOVlFAU) Excellent overview by PCRetroTech, explaining some details about planar graphics and how it helps special video modes.
  - [Old School Blizzard - Sprites, Maps and Palettes:](https://web.archive.org/web/20200605014949/https://ryiron.wordpress.com/2017/05/06/old-school-blizzard-sprites-maps-and-palettes/) An example of old games used Mode X to speed up rendering, with a few code snippets in C.
  - [Michael Abrash’s Graphics Programming Black Book, Special Edition:](https://web.archive.org/web/20240703141746/https://www.jagregory.com/abrash-black-book/) Everything you need to know about VGA/EGA is here: registers, video modes, write modes, page flipping, and much more with lots of code snippets (WARNING: gets very detailed).
