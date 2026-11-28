@@ -61,14 +61,6 @@ cp jwasm ~/.local/bin/
 ```
 Log out and log in to make sure JWasm is available in all terminal instances, open another terminal instance and type ``jwasm`` to see if it works. You can then now delete the JWasm directory if you wish.
 
-## Assembling an Example Program
-Once JWasm is fully set up, we can try to assemble one of the included examples, for example the one located [here](https://github.com/KernelKommando/dos8088_res/tree/main/EXAMPLES/COM).
-
- - Download the ASM file, and the build script (``BUILD.BAT`` for Windows/DOS or ``build.sh`` for linux[^1]). Make sure both files are in the same folder
- - Run the script, and a COM executable should appear in the same folder
-
-
-[^1]: Make build.sh executable with ``chmod +x build.sh`` command on a terminal instance, otherwise it won't work.
-
-
+## Testing the Assembler with an Example Program
+Once JWasm is fully set up, we can try to assemble one of the included examples on this repository, like the one located [here](https://github.com/KernelKommando/dos8088_res/tree/main/EXAMPLES/COM).
 

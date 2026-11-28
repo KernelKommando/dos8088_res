@@ -24,4 +24,3 @@ main proc
 main endp
 
 end main
-; END statement defines entry point
