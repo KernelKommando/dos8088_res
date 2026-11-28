@@ -22,3 +22,11 @@ mkisofs -no-emul-boot -b BOOT.BIN -V LABEL -output ./boot_cd.iso ./cd_files
 ```
 
  3. Set up a VirtualBox VM with no hard disk image, mount the CD image and reboot the VM.
+
+## Notes on Boot Sector Binaries
+
+ - The boot sector binary always get loaded in RAM at address 0000:7C00 by the BIOS.
+ - The maximum size of the whole binary must be 512 bytes.
+ - The boot sector binary must end with 55AAh on the last 2 bytes of the 512 bytes available at our disposal.
+ - Notice that here we have no MS-DOS functions in the code... because there's no MS-DOS loaded in memory! Instead we only have the BIOS functions to work with.
+
