@@ -41,8 +41,8 @@
  - [Double Buffering Animation using Mode 13h (320x200x256):](https://web.archive.org/web/20171213050819/https://lordgalbalan.tripod.com/s_Homepage_Tutorial.htm) Example of a simple Mode 13h graphics engine using mode 13h, example code written in C.
  - [Colors, Palette manipulation:](https://web.archive.org/web/20230602034306/http://joco.homeserver.hu/vgalessons/lesson6.html) How to manipulate the 256 color VGA palette, with example code written in C.
  - [Planet X3's Video Routines:](https://github.com/planet-x3/px3_ose/tree/master/src/video) Includes CGA, EGA, VGA and much more!
- - [FREEVGA Chipset Reference:](https://web.archive.org/web/20240226012640/http://www.osdever.net/FreeVGA/vga/vga.htm) Excellent quick reference for VGA registers.
- - [EGA/VGA Programmers Reference Guide -_Bradley Dyck Kliewer:] A much more in depth reference for EGA/VGA programming, a personal favorite of mine :)
+ - [FREEVGA Chipset Reference:](https://web.archive.org/web/20240226012640/http://www.osdever.net/FreeVGA/vga/vga.htm) Excellent quick reference for VGA programming.
+ - [EGA/VGA Programmers Reference Guide -_Bradley Dyck Kliewer:](https://web.archive.org/web/20260504181906/https://vtda.org/books/Computing/Programming/EGA-VGA-ProgrammersReferenceGuide2ndEd_BradleyDyckKliewer.pdf) A much more in depth reference for EGA/VGA programming, a personal favorite of mine :)
  - [DOSBox-X VGA Debugger Commands:](USE_DB-X.md#video-debug-overlay) Use these commands to simplify debugging your own graphics routines.
  - [How To Switch Modes Without BIOS:](https://web.archive.org/web/20231002050347/http://files.osdev.org/mirrors/geezer/osd/graphics/modes.c) Diferent routines for switching video modes without BIOS interrupts, code written in C.
  - [Commander Keen's Adaptive Tile Refresh:](https://web.archive.org/web/20230727185033/https://fabiensanglard.net/ega/) Implementation datails on how the Commander Keen series managed excellent performance on EGA cards.
@@ -58,8 +58,8 @@
  - [Timing on the PC family under DOS:](https://web.archive.org/web/20250220150949/https://www.xtof.info/Timing-on-PC-familly-under-DOS.html) Contains pretty much all of the information necesary for making your own timer interrupts (WARNING: gets very detailed).
 
 ## Really Useful Reference To Keep Around
- - **PC Game Programmer's Encyclopedia:** An absolute goldmine for anyone wanting to make their own DOS games, even today. Includes information on custom input interrupts, video card programming, Sound Blaster/Adlib sound and more.
-    - [ZIP Archive Version with Plain Text files]https://web.archive.org/web/20250312192932/http://www.phatcode.net/res/247/files/pcgpe10a.zip()
+ - **PC Game Programmer's Encyclopedia:** An absolute goldmine for anyone wanting to make their own DOS games, even today. Includes information on custom input interrupts, video card programming, Sound Blaster/Adlib sound and more. There are 2 versions you can get:
+    - [ZIP Archive Version with Plain Text files](https://web.archive.org/web/20250312192932/http://www.phatcode.net/res/247/files/pcgpe10a.zip)
     - [Windows HLP Version, for reading in classic Windows](https://web.archive.org/web/20180204094504/http://www.phatcode.net/res/247/files/wpcgpe10.zip)
  - [HelpPC Reference Library In PDF Format:](https://web.archive.org/web/20261007012300/https://www.stanislavs.org/helppc/HelpPC%20Reference%20Library.pdf) Quick reference for DOS/x86/IBM PC documentation, including data structures and DOS/BIOS interrupts.
  - [Ralf Brown's Interrupt List:](https://www.ctyme.com/intr/int.htm) Contains a MASSIVE table of almost every single interrupt service made for the DOS ecosystem of applications. Just click on one of the interrupt number on the table, then select the interrupt function to see its parameters and what it can do.
@@ -68,5 +68,5 @@
  - **The Undocumented PC (Frank Van Gilluwe - 1994):** Information on how DOS compatible PC hardware works.
  - **Undocumented DOS 2nd Edition (Andrew Schulman - 1994):** Undocumented DOS Functions and data structures, explained at great detail. Includes some info in how Windows and DOS interact with each other.
  - **DOS_Internals (Geoff Chappell - 1994):** Even MORE detail in undocumented DOS features, even some of the more obscure ones. A surprinsingly fun read too.
- - **Dos and Windows Protected Mode (Al Williams - 1992):** If you ever get bored of programming in Real Mode DOS, then you should absolutely check this one out! Explains 286/386 Protected Mode, segmentation, pagination, virtual memory, flat memory model, DOS Protected Mode Interface and MUCH more. This is one the most obscure of the bunch, you might not be able to find a digital copy online...
+ - **Dos and Windows Protected Mode (Al Williams - 1992):** If you ever get bored of programming in Real Mode DOS, then you should absolutely check this one out! Explains 286/386 Protected Mode, segmentation, pagination, virtual memory, flat memory model, DOS Protected Mode Interface and MUCH more. This one's the most obscure of the bunch, you might not be able to find a digital copy online...
 

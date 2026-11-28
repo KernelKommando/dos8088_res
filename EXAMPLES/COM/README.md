@@ -2,7 +2,7 @@
 This is a simple "Hello World" style example that displays a small message and exits to DOS.
 
 ## How to Assemble this Example with JWasm?
-Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's PATH variable, run:
+Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's PATH variable:
 
  1. Download the ASM file, and the build script (``BUILD.BAT`` for Windows/DOS or ``build.sh`` for linux[^1]). Make sure both files are in the same folder
  2. Run the script, and a COM executable should appear in the same folder
