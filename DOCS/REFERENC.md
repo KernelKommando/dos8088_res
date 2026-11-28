@@ -1,8 +1,16 @@
 # IBM PC/MS-DOS/x86 Programmer's Reference
 
-## 8088/8088 Reference
+## 8088/8086 Assembly
+### Quick Reference
+ - [Complete 8086 instruction set - Quick Reference](https://web.archive.org/web/20261005051927/https://yassinebridi.github.io/asm-docs/8086_instruction_set.html)
+ - [Intel x86 JUMP quick reference](https://web.archive.org/web/20240822055105/http://unixwiz.net/techtips/x86-jumps.html)
+ - [8088 OPCODES](https://web.archive.org/web/20241103201433/https://pastraiser.com/cpu/i8088/i8088_opcodes.html)
+ - [8088 and 8086 opcode table - 8086](https://web.archive.org/web/20240913092244/https://www.retroparla.com/wp-content/uploads/2024/03/8086.pdf)
 
-
+### Optimizations
+ - [Retro Programming_ Optimising Assembly](https://web.archive.org/web/20250711074756/http://www.retroprogramming.com/2008/09/optimising-assembly-like-80s-hacker.html)
+ - [Optimizing for the 8088 and 8086 CPU Part 1](https://web.archive.org/web/20230402034022/https://trixter.oldskool.org/2013/01/10/optimizing-for-the-8088-and-8086-cpu-part-1/)
+ - [Optimizing for the 8088 and 8086 CPU Part 2](https://web.archive.org/web/20230529122151/https://trixter.oldskool.org/2013/01/11/optimizing-for-the-8088-and-8086-cpu-part-2/)
 
 ## ASCII Reference
  - [ASCII Codes for Codepage 437 Fonts](https://web.archive.org/web/20100809115816/http://www.ascii-codes.com/)
@@ -25,10 +33,15 @@
  - [Ralf Brown's Interrupt List:](https://www.ctyme.com/intr/int.htm) Contains a MASSIVE table of almost every single interrupt service made for the DOS ecosystem of applications. Just click on one of the interrupt number on the table, then select the interrupt function to see its parameters and what it can do.
 
 ## Hardware Reference
+### Memory Map
+ - [8088 Processor Basic PC Memory Map and I/O Port Map](https://youtu.be/6bb9wX4XAPo)
+ - [The 8088 Memory Map explained by Trixter/The OldskoolPC](https://youtu.be/qw2bNJ_NL50?t=691)
+
 ### Programming the Video Card (VGA/EGA)
  - [INT 10 - Video BIOS Services:](https://web.archive.org/web/20261101101447/https://www.stanislavs.org/helppc/int_10.html) Quick reference for the BIOS Video Functions.
- - [Double Buffering Animation using Mode 13h (320x200x256):](https://web.archive.org/web/20171213050819/https://lordgalbalan.tripod.com/s_Homepage_Tutorial.htm) Example of a simple Mode 13h graphics engine using mode 13h, example code written in C.
  - [CGA/EGA Default 16 Color Palette File (GPL):] Load this file into your favorite image editor to make your own custom 16 color graphics!
+ - [Double Buffering Animation using Mode 13h (320x200x256):](https://web.archive.org/web/20171213050819/https://lordgalbalan.tripod.com/s_Homepage_Tutorial.htm) Example of a simple Mode 13h graphics engine using mode 13h, example code written in C.
+ - [Colors, Palette manipulation:](https://web.archive.org/web/20230602034306/http://joco.homeserver.hu/vgalessons/lesson6.html) How to manipulate the 256 color VGA palette, with example code written in C.
  - [Planet X3's Video Routines:](https://github.com/planet-x3/px3_ose/tree/master/src/video) Includes CGA, EGA, VGA and much more!
  - [FREEVGA Chipset Reference:](https://web.archive.org/web/20240226012640/http://www.osdever.net/FreeVGA/vga/vga.htm) Excellent quick reference for VGA registers.
  - [DOSBox-X VGA Debugger Commands:](USE_DB-X.md#video-debug-overlay) Use these commands to simplify debugging your own graphics routines.
