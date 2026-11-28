@@ -5,13 +5,12 @@ Part of the goal also involves using as much open FOSS software as possible for 
 
 You can use these to get yourself started with 8086/8088 assembly :]
 
-## Useful Stuff
+## Getting Started
 
  - [1. How to Setup JWasm Assembler in my System?](DOCS/SETJWASM.md)
  - [2. How to Setup DOSBox-X Debugger in my System?](DOCS/SET_DB-X.md)
  - [3. How to Use the DOSBox-X Debugger?](DOCS/USE_DB-X.md)
- - [4. Recommended Hex Editors?](DOCS/HEXEDTRS.md)
-
-
-
+ - [4. Examples Included in this Repository](EXAMPLES/README.md)
+ - [5. IBM PC/MS-DOS/x86 Programmer's Reference](DOCS/REFERENC.md)
+ - [6. Recommended Hex Editors?](DOCS/HEXEDTRS.md)
 
