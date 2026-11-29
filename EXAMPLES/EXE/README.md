@@ -5,7 +5,7 @@ This is a simple "Hello World" style example that displays a small message and e
 Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's PATH variable:
 
  1. Download the ASM file, and the build script (``BUILD.BAT`` for Windows/DOS or ``build.sh`` for linux[^1]). Make sure both files are in the same folder
- 2. Run the script, and a COM executable should appear in the same folder
+ 2. Run the script, and a EXE file should appear in the same folder... that's our program!
 
 [^1]: Make build.sh executable with ``chmod +x build.sh`` command on a terminal instance, otherwise it won't work.
 
