@@ -36,7 +36,9 @@ In the example we have segments with names like "CODE_SEGMENT","DATA_SEGMENT",..
 
 While a segment declaration like the one above might be enough for some cases, the example actually makes use of additional operands besides the segment name, let's take a look at the...
 
-### The Segment ``public`` Operand
+### The Segment Alingment Operands
+
+Look at these 3 segment declaration:
 
 ```
 STACK_SEGMENT segment para stack
@@ -48,12 +50,20 @@ DATA_SEGMENT segment para public
 DATA_SEGMENT ends
 
 CODE_SEGMENT segment para public
-assume ds:DATA_SEGMENT
+    assume ds:DATA_SEGMENT
     ; Program code
 CODE_SEGMENT ends
 ```
 
-Since we're using
+All of them share the ``para`` operand, which indicates how are the segments aligned. You can replace this operand with ``byte``, ``word`` (2 byte boundary), ``dword`` (4 byte boundary) and ``pages`` (256 byte boundary).
+
+(Here goes data dump of how the segments appear in memory, depending on type of aligment)
+
+Almost all of the aligment operands waste a certain amount of space, however ``byte`` aligment will pack all segments togheter without loosing space.
+
+If unsure which one to pick, *I'll suggest you to stick with ``para`` for paragraph alingment (16 byte boundary)*, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values (you can always know for sure that offset 0000h is the firt value of the segment).
+
+If you omit the aligment operand, the assembler will still use paragraph aligment by default. Note that, while the first segment might be use an alingment different from ``para``, MS-DOS will still place the first declared segment in a paragraph boundary, which is standard behavior.
 
 ### The Segment ``stack`` Operand
 
@@ -67,24 +77,29 @@ STACK_SEGMENT ends
 
 For this segment is important to declare the ``stack`` operand so that our assembler knows that this is the segment we want to use for our program's stack; omiting it will result in a **"No stack defined"** warning in the assembler output, leaving the segment unused (unless we manually set the stack ourselves, which defeats the purpose of using EXE files in the first place).
 
-(Talk about the structure of a segment directive declaration)
+### The Segment ``public`` Operand
 
+```
+DATA_SEGMENT segment para public
+    ; Program variables
+DATA_SEGMENT ends
 
+CODE_SEGMENT segment para public
+    assume ds:DATA_SEGMENT
+    ; Program code
+CODE_SEGMENT ends
+```
 
+Since we're using JWasm as both an assembler and linker, this operand doesn't seem to do anything and can be ignored.
 (We need to add something about why are segment declared that way in the program (mostly backwards compatibility))
-
-### The Segment Alingment Operands
-
-
-(Here goes data dump of how the segments appear in memory, depending on type of aligment)
-
-If unsure, I'll suggest you to stick with ``para`` for paragraph alingment.
+(Explain why public doesnt do much in our case)
+I would still hihgly recommend you to keep these operands.
 
 ### The ``assume`` Directive
 This is required so that the assembler knows to what segment to write the variables to. If omited, the assembler will think that whatever segment was the declared first in the file is the data segment, which will affect the addresses of variables. That is to say: **ignoring the ``assume`` directive can result is data being written to the wrong segment, potentially corrupting information**. To prevent this, always use the ``assume ds:NAME_OF_YOUR_DATA_SEGMENT`` directive in the beggining of a code segment declaration.
 
 (Edit the code to assume CS too)
-(Mention that we dont dont hve to assume CD or SS, but might be necesary for older aseemblers)
+(Mention that we dont dont hve to assume CS or SS, but might be necesary for older aseemblers)
 
 ### Directive ``near`` with ``proc`` directive
 
