@@ -55,13 +55,34 @@ CODE_SEGMENT segment para public
 CODE_SEGMENT ends
 ```
 
-All of them share the ``para`` operand, which indicates how are the segments aligned. You can replace this operand with ``byte``, ``word`` (2 byte boundary), ``dword`` (4 byte boundary) and ``pages`` (256 byte boundary).
+All of them share the ``para`` operand  (para=paragraph), which indicates how are the segments aligned (in this case, aligned at a 16 byte boundary). You can replace this operand with ``byte``, ``word`` (2 byte boundary), ``dword`` (4 byte boundary) and ``pages`` (256 byte boundary).
 
-(Here goes data dump of how the segments appear in memory, depending on type of aligment)
+<details>Here's an example how the segments appear in the EXE, depending if type of aligment is byte or paragraph (``para``).
+<summary>
+Note that in both cases, the code begins with instruction "mov ax, ds" (opcode 8CDCh)
+```
+Paragraph aligned (``para`` operand)
+
+ Segment data                                       ASCII             Notes
+ 00 00 4E 6F 62 6F 64 79 20 6E 65 65 64 73 20 6D    ..Nobody needs m  ; Data Segment
+ 6F 72 65 20 74 68 61 6E 20 36 34 30 6B 20 6F 66    ore than 640k of
+ 20 52 41 4D 2E 24 00 00 00 00 00 00 00 00 00 00     RAM.$..........  ; Data is padded with zeros to fill the paragraph
+ 8C D8 BB 10 00 8E DB A3 00 00 BA 02 00 E8 05 00    ................  ; Code Segment, begins at offset zero
+ B8 00 4C CD 21 B4 09 CD 21 C3 00 00 00 00 00 00    ..L.!...!.......
+
+Byte aligned (``byte`` operand)
+
+ Segment data                                       ASCII             Notes
+ 00 00 4E 6F 62 6F 64 79 20 6E 65 65 64 73 20 6D    ..Nobody needs m  ; Data Segment
+ 6F 72 65 20 74 68 61 6E 20 36 34 30 6B 20 6F 66    ore than 640k of
+ 20 52 41 4D 2E 24 8C D8 BB 10 00 8E DB A3 00 00     RAM.$..........  ; Code Segment, begins at offset 6, overlapping with some of the data segent
+ BA 02 00 E8 05 00 B8 00 4C CD 21 B4 09 CD 21 C3    ........L.!...!.
+```
+</details>
 
 Almost all of the aligment operands waste a certain amount of space, however ``byte`` aligment will pack all segments togheter without loosing space.
 
-If unsure which one to pick, *I'll suggest you to stick with ``para`` for paragraph alingment (16 byte boundary)*, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values (you can always know for sure that offset 0000h is the firt value of the segment).
+If unsure which one to pick, *I'll suggest you to stick with ``para`` for paragraph alingment*, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values (you can always know for sure that offset 0000h is the firt value of a particular segment).
 
 If you omit the aligment operand, the assembler will still use paragraph aligment by default. Note that, while the first segment might be use an alingment different from ``para``, MS-DOS will still place the first declared segment in a paragraph boundary, which is standard behavior.
 
