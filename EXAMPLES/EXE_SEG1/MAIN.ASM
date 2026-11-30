@@ -11,8 +11,8 @@ DATA_SEGMENT segment para public
 DATA_SEGMENT ends
 
 CODE_SEGMENT segment para public
-assume ds:DATA_SEGMENT
 
+    assume ds:DATA_SEGMENT
 main proc
     mov ax, ds
     mov bx, DATA_SEGMENT

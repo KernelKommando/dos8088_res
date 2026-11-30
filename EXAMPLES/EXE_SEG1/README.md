@@ -12,17 +12,67 @@ Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's
 ## Notes on EXE Files with Custom Segments
 
 ### Segment Declarations
-Unlike the basic segmented executable with simple ``.stack``, ``.data`` and ``.code`` directives, this example uses the ``segment`` directive to enforce more control over how the assembler puts togheter the segments in the EXE and how MS-DOS loads these in memory. I highly suggest you to [take a look at assembly code](MAIN.ASM) to see how the segment directive is used.
+Unlike the basic segmented executable with simple ``.stack``, ``.data`` and ``.code`` directives, this example uses the ``segment`` directive to enforce more control over how the assembler puts togheter the segments in the EXE and how MS-DOS loads these in memory. I highly suggest you to [take a look at the assembly code](MAIN.ASM) to see how the segment directive is used.
 
 The order in which the segments are declared matters. In this particular example, the stack comes first, then the data segment, with the code segment placed at the end, which is different from typical order used in EXEs (code segment, then data segment and stack segment at the end). When MS-DOS loads the EXE into RAM, the PSP segment is placed under whatever segment was declared first in the ASM file.
 
-<details>Here's how the EXE appears in RAM once loaded in memory
+<details>Here's how the EXE might appear in RAM once loaded in memory
 <summary>
 ```
+*** PSP (Program Segment Prefix) ***
+Segm:Offset   Data(Hex)                                        Data(ASCII)
+0DF4:00000000 CD 20 FF 9F 00 9A F0 FE 1D F0 9F 1D 13 08 28 01  . ............(.
+0DF4:00000010 01 07 10 01 01 07 13 08 01 01 01 00 02 FF FF FF  ................
+0DF4:00000020 FF FF FF FF FF FF FF FF FF FF FF FF AB 0D 56 59  ..............VY
+0DF4:00000030 13 08 14 00 18 00 F4 0D FF FF FF FF 00 00 00 00  ................
+0DF4:00000040 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0DF4:00000050 CD 21 CB 00 00 00 00 00 00 00 00 00 00 20 20 20  .!...........
+0DF4:00000060 20 20 20 20 20 20 20 20 00 00 00 00 00 20 20 20          .....
+0DF4:00000070 20 20 20 20 20 20 20 20 00 00 00 00 00 00 00 00          ........
+0DF4:00000080 00 0D 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0DF4:00000090 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0DF4:000000A0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0DF4:000000B0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0DF4:000000C0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0DF4:000000D0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0DF4:000000E0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+0DF4:000000F0 00 00 00 00 00 00 00 E9 8C 55 FC 8C C8 8E D8 8E  .........U......
+
+*** Stack Segment ***
+Segm:Offset   Data(Hex)                                        Data(ASCII)
+0E04:00000000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+...
+0E04:000000F0 00 00 00 00 00 00 00 00 17 0E 00 00 46 72 00 00  ............Fr..
+
+*** Data Segment ***
+Segm:Offset   Data(Hex)                                        Data(ASCII)
+0E14:00000000 00 00 4E 6F 62 6F 64 79 20 6E 65 65 64 73 20 6D  ..Nobody needs m
+0E14:00000010 6F 72 65 20 74 68 61 6E 20 36 34 30 6B 20 6F 66  ore than 640k of
+0E14:00000020 20 52 41 4D 2E 24 00 00 00 00 00 00 00 00 00 00   RAM.$..........
+
+*** Code Segment ***
+Segm:Offset   Data(Hex)                                        Data(ASCII)
+0E17:00000000 8C D8 BB 14 0E 8E DB A3 00 00 BA 02 00 E8 05 00  ................
+0E17:00000010 B8 00 4C CD 21 B4 09 CD 21 C3 00 00 00 00 00 00  ..L.!...!.......
+
+*** Code Segment (Dissasembly) ***
+Segm:Offset   Data(Opcode)        CPU Instruction
+0E17:00000000 8CD8                mov  ax,ds
+0E17:00000002 BB140E              mov  bx,0E14
+0E17:00000005 8EDB                mov  ds,bx
+0E17:00000007 A30000              mov  [0000],ax
+0E17:0000000A BA0200              mov  dx,0002
+0E17:0000000D E80500              call 00000015 ($+5)
+0E17:00000010 B8004C              mov  ax,4C00
+0E17:00000013 CD21                int  21
+0E17:00000015 B409                mov  ah,09
+0E17:00000017 CD21                int  21
+0E17:00000019 C3                  ret
+
 ```
 </details>
 
-You can play with the ASM file yourself and rearrange the segment declarations to get other combinations (data, then stack and code at the end, for example). Working with EXEs and custom segments is a little bit like making your own hamburger, you ultimately decide what ingredients to put and in what order (this will not be the last time we talk about food).
+You can play with the ASM file yourself and rearrange the segment declarations to get other combinations (data, then stack and code at the end, for example). Working with EXEs and custom segments is a little bit like making your own hamburger, you ultimately decide what ingredients to put and in what order (no, this will not be the last time we talk about food).
 
 In its most basic form, a segment can be declared this way:
 
@@ -32,9 +82,9 @@ SEGMENT_NAME segment
 SEGMENT_NAME ends
 ```
 
-In the example we have segments with names like "CODE_SEGMENT","DATA_SEGMENT",... and so on, but there's absolutely no reason why you *have* to use those names,  nothing stops you from calling your segments "CHEESE", "PATTY" or "TOMATO". You can name a segment whathever you want... as long as it doesn't use reserved names by the assembler, that is.
+In the example we have segments with names like "CODE_SEGMENT","DATA_SEGMENT",... and so on, but there's absolutely no reason why you *have* to use those names,  nothing stops you from calling your segments "CHEESE", "PATTY" or "TOMATO_SLICE". You can name a segment whathever you want... as long as it doesn't use reserved names by the assembler, that is.
 
-While a segment declaration like the one above might be enough for some cases, the example actually makes use of additional operands besides the segment name, let's take a look at the...
+While a segment declaration like the one above might be enough for some cases, the example actually makes use of additional operands besides the segment name, let's take a look at...
 
 ### The Segment Alingment Operands
 
@@ -50,7 +100,6 @@ DATA_SEGMENT segment para public
 DATA_SEGMENT ends
 
 CODE_SEGMENT segment para public
-    assume ds:DATA_SEGMENT
     ; Program code
 CODE_SEGMENT ends
 ```
@@ -75,14 +124,14 @@ Byte aligned (``byte`` operand)
  Segment data                                       ASCII             Notes
  00 00 4E 6F 62 6F 64 79 20 6E 65 65 64 73 20 6D    ..Nobody needs m  ; Data Segment
  6F 72 65 20 74 68 61 6E 20 36 34 30 6B 20 6F 66    ore than 640k of
- 20 52 41 4D 2E 24 8C D8 BB 10 00 8E DB A3 00 00     RAM.$..........  ; Code Segment, begins at offset 6, overlapping with some of the data segent
+ 20 52 41 4D 2E 24 8C D8 BB 10 00 8E DB A3 00 00     RAM.$..........  ; Code Segment, begins at offset 6, overlapping with some of the data segment
  BA 02 00 E8 05 00 B8 00 4C CD 21 B4 09 CD 21 C3    ........L.!...!.
 ```
 </details>
 
 Almost all of the aligment operands waste a certain amount of space, however ``byte`` aligment will pack all segments togheter without loosing space.
 
-If unsure which one to pick, *I'll suggest you to stick with ``para`` for paragraph alingment*, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values (you can always know for sure that offset 0000h is the firt value of a particular segment).
+If unsure which one to pick, *I'll suggest you to stick with ``para`` for paragraph alingment*, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values (you can always know for sure that offset 0000h is the first value of a particular segment).
 
 If you omit the aligment operand, the assembler will still use paragraph aligment by default. Note that, while the first segment might be use an alingment different from ``para``, MS-DOS will still place the first declared segment in a paragraph boundary, which is standard behavior.
 
@@ -106,7 +155,6 @@ DATA_SEGMENT segment para public
 DATA_SEGMENT ends
 
 CODE_SEGMENT segment para public
-    assume ds:DATA_SEGMENT
     ; Program code
 CODE_SEGMENT ends
 ```
@@ -117,7 +165,14 @@ Since we're using JWasm as both an assembler and linker, this operand doesn't se
 I would still hihgly recommend you to keep these operands.
 
 ### The ``assume`` Directive
-This is required so that the assembler knows to what segment to write the variables to. If omited, the assembler will think that whatever segment was the declared first in the file is the data segment, which will affect the addresses of variables. That is to say: **ignoring the ``assume`` directive can result is data being written to the wrong segment, potentially corrupting information**. To prevent this, always use the ``assume ds:NAME_OF_YOUR_DATA_SEGMENT`` directive in the beggining of a code segment declaration.
+This is required so that the assembler knows to what segment to write the variables to. If omited, the assembler will think that whatever segment was the declared first in the file is the data segment, which will affect the addresses of variables. That is to say: **ignoring the ``assume`` directive can result is data being written to the wrong segment, potentially corrupting information**. To prevent this, always use the ``assume ds:NAME_OF_YOUR_DATA_SEGMENT`` directive in the beggining of any code segment declaration:
+
+```
+CODE_SEGMENT segment para public
+    assume ds:DATA_SEGMENT
+    ; Program code
+CODE_SEGMENT ends
+```
 
 (Edit the code to assume CS too)
 (Mention that we dont dont hve to assume CS or SS, but might be necesary for older aseemblers)
