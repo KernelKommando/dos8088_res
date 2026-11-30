@@ -22,8 +22,7 @@ The order in which the segments are declared matters. In this particular example
 ```
 </details>
 
-You can play with the ASM file yourself and rearrange the segment declarations to get other combinations (data, then stack and code at the end, for example).
--
+You can play with the ASM file yourself and rearrange the segment declarations to get other combinations (data, then stack and code at the end, for example). Working with segmented executables is a little bit like maing your own hamburger, you ultimately decide what ingredients to put and in what order (and no, this will not be the last we talk about food).
 
 A segment can be declared this way:
 
