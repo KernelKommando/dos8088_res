@@ -1,9 +1,8 @@
 .8086
 .model large
 
-StackSize EQU 100h
 STACK_SEGMENT segment para stack
-    db StackSize dup (0)
+    db 100h dup (0)
 STACK_SEGMENT ends
 
 DATA_SEGMENT segment para public
