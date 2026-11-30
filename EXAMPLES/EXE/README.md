@@ -11,9 +11,9 @@ Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's
 
 ## Notes on EXE Files
  - MS-DOS can set different values to segment registers before the program starts. Unlike a COM executable, registers CS, DS/ES, and SS all have different values at startup.
- This examples uses the ``.stack``, ``.data`` and ``.code`` directives. When DOS loads the EXE into memory, it first places the PSP segment, followed by the code segment, then the data segment and lastly, the stack segment.
+ This example uses the ``.stack``, ``.data`` and ``.code`` directives. When DOS loads the EXE into memory, it first places the PSP segment, followed by the code segment, then the data segment and lastly, the stack segment. In this particular example, MS-DOS will always place the segments in this order regardless of where in the ASM file the directives were declared.
 
-<details>How the EXE appears in RAM once loaded in memory
+<details>Here's how the EXE appears in RAM once loaded in memory
 <summary>
 ```
 *** PSP (Program Segment Prefix) ***
@@ -33,7 +33,7 @@ Segm:Offset   Data(Hex)                                        Data(ASCII)
 0DF4:000000C0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
 0DF4:000000D0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
 0DF4:000000E0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-0DF4:000000F0 00 00 00 00 00 00 00 E9 8C 55 FC 8C C8 8E D8 8E
+0DF4:000000F0 00 00 00 00 00 00 00 E9 8C 55 FC 8C C8 8E D8 8E  .........U......
 
 *** Code Segment ***
 Segm:Offset   Data(Hex)                                        Data(ASCII)
@@ -42,6 +42,7 @@ Segm:Offset   Data(Hex)                                        Data(ASCII)
 
 *** Code Segment (Dissasembly) ***
 Segm:Offset   Data(Opcode)        CPU Instruction
+0E04:00000000 8CD8                mov  ax,ds
 0E04:00000002 BB050E              mov  bx,0E05
 0E04:00000005 8EDB                mov  ds,bx
 0E04:00000007 A30600              mov  [0006],ax
@@ -55,15 +56,15 @@ Segm:Offset   Data(Opcode)        CPU Instruction
 Segm:Offset   Data(Hex)                                        Data(ASCII)
 0E05:00000000 21 B8 00 4C CD 21 00 00 4E 6F 62 6F 64 79 20 6E  !..L.!..Nobody n
 0E05:00000010 65 65 64 73 20 6D 6F 72 65 20 74 68 61 6E 20 36  eeds more than 6
-0E05:00000020 34 30 6B 20 6F 66 20 52 41 4D 2E 24 00 00 00 00
+0E05:00000020 34 30 6B 20 6F 66 20 52 41 4D 2E 24 00 00 00 00  40k of RAM.$....
 
 *** Stack Segment ***
 Segm:Offset   Data(Hex)                                        Data(ASCII)
-0E08:00000000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0E08:00000000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
 ...
 0E08:000000F0 00 00 00 00 00 00 00 00 04 0E 00 00 46 72 00 00  ............Fr..
 ```
- Note that in this example the code segment and data segment overlap each other.
+ Note that, in this example, both the code segment and data segment overlap each other.
 </details>
 
  - On startup, the program has both DS and ES registers pointing to the segment that stores the PSP (Program Segment Prefix). Be sure to save this value before overwriting it, otherwise you won't be able to make use of MS-DOS functions ([int 21h](https://www.stanislavs.org/helppc/int_21.html)) that require it.
@@ -80,18 +81,19 @@ Offset   Data(Hex)                                          Data(ASCII)
 00000030 8C D8 BB 01 00 8E DB A3 06 00 BA 08 00 B4 09 CD    ................
 00000040 21 B8 00 4C CD 21 00 00 4E 6F 62 6F 64 79 20 6E    !..L.!..Nobody n
 00000050 65 65 64 73 20 6D 6F 72 65 20 74 68 61 6E 20 36    eeds more than 6
-00000060 34 30 6B 20 6F 66 20 52 41 4D 2E 24
+00000060 34 30 6B 20 6F 66 20 52 41 4D 2E 24                40k of RAM.$
 
 *** EXE File Hexdump (Dissasembly) ***
 Offset        Data (Opcode)       CPU Instruction
-00000030      BB0100              mov  bx,0001    ; This is "mov bx, @DATA", not relocated
-00000032      8EDB                mov  ds,bx
-00000035      A30600              mov  [0006],ax
-00000037      BA0800              mov  dx,0008
-0000003A      B409                mov  ah,09
-0000003D      CD21                int  21
-00000030      B8004C              mov  ax,4C00
-00000030      CD21                int  21
+00000030      8CD8                mov  ax,ds
+00000032      BB0100              mov  bx,0001    ; This is "mov bx, @DATA", not relocated
+00000035      8EDB                mov  ds,bx
+00000037      A30600              mov  [0006],ax
+0000003A      BA0800              mov  dx,0008
+0000003D      B409                mov  ah,09
+0000003F      CD21                int  21
+00000041      B8004C              mov  ax,4C00
+00000044      CD21                int  21
 
 *** Code Segment Loaded in RAM ***
 Segm:Offset   Data(Hex)                                        Data(ASCII)
@@ -100,6 +102,7 @@ Segm:Offset   Data(Hex)                                        Data(ASCII)
 
 *** Code Segment Loaded in RAM (Dissasembly) ***
 Segm:Offset   Data(Opcode)        CPU Instruction
+0E04:00000000 8CD8                mov  ax,ds
 0E04:00000002 BB050E              mov  bx,0E05   ; This is "mov bx, @DATA", relocated by MS-DOS
 0E04:00000005 8EDB                mov  ds,bx
 0E04:00000007 A30600              mov  [0006],ax
@@ -112,6 +115,6 @@ Segm:Offset   Data(Opcode)        CPU Instruction
 ```
 </details>
 
- - MS-DOS EXE files can start executing code at any offset of the Code Segment, this value depends on where the entrypoint is set, which is defined by the ``end`` directive at the end of the ASM file. For example, ``end main`` will result on the ``main`` procedure becoming the program entrypoint. If ``end`` has no procedure specified, then the entrypoint becomes ``CS:0000`` (so, the very beggining of the code segment).
+ - MS-DOS EXE files can start executing code at any offset of the code segment, this value depends on where the entrypoint is set, which is defined by the ``end`` directive at the end of the ASM file. For example, ``end main`` will result on the ``main`` procedure becoming the program entrypoint. If ``end`` has no procedure specified, then the entrypoint becomes ``CS:0000`` (so, the very beggining of the code segment).
  - The initial value of the stack pointer register (SP) is set with the  ``.stack`` directive. For example, ``.stack 100h`` results on 256 bytes for the stack. If this directive is not specified, the SP register becomes 0 at startup.
 
