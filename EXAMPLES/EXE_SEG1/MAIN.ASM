@@ -5,12 +5,12 @@ STACK_SEGMENT segment para stack
     db 100h dup (0)
 STACK_SEGMENT ends
 
-DATA_SEGMENT segment para public
+DATA_SEGMENT segment para
     PSP dw 0
     helloWorld db "Nobody needs more than 640k of RAM.",'$'
 DATA_SEGMENT ends
 
-CODE_SEGMENT segment para public
+CODE_SEGMENT segment para
 
     assume ds:DATA_SEGMENT
 main proc

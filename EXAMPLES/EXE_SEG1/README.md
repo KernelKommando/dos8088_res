@@ -95,11 +95,11 @@ STACK_SEGMENT segment para stack
     db 100h dup (0)
 STACK_SEGMENT ends
 
-DATA_SEGMENT segment para public
+DATA_SEGMENT segment para
     ; Program variables
 DATA_SEGMENT ends
 
-CODE_SEGMENT segment para public
+CODE_SEGMENT segment para
     ; Program code
 CODE_SEGMENT ends
 ```
@@ -109,6 +109,7 @@ All of them share the ``para`` operand  (para=paragraph), which indicates how ar
 <details>Here's an example how the segments appear in the EXE, depending if type of aligment is byte or paragraph (``para``).
 <summary>
 Note that in both cases, the code begins with instruction "mov ax, ds" (opcode 8CDCh)
+
 ```
 Paragraph aligned (``para`` operand)
 
@@ -149,33 +150,11 @@ STACK_SEGMENT ends
 
 For this segment is important to declare the ``stack`` operand so that our assembler knows that this is the segment we want to use for our program's stack; omiting it will result in a **"No stack defined"** warning in the assembler output, leaving the segment unused (unless we manually set the stack registes ourselves, which can be done, but defeats the purpose of using EXE files in the first place).
 
-### The Segment ``public`` Operand
-
-Look at this example:
-
-```
-CODE_SEGMENT segment para public
-    ; First piece of code
-CODE_SEGMENT ends
-
-CODE_SEGMENT segment para public
-    ; Second piece of code
-CODE_SEGMENT ends
-```
-
-Both share the ``public`` operand, which is meant for joining more than one segment with the same name into a single one (So that both piecs of code combine into the same segment). Since we're using JWasm as both an assembler and linker, this operand doesn't do anything and can be ignored. Moreover, the example doesn't more than one declaration for stack, data or code segments.
-
-**I would still highly recommend you to keep these operands in the segment declaration;** this can
-
-yet again we do this to make it very clear that you can
-(We need to add something about why are segment declared that way in the program (mostly backwards compatibility))
-(Explain why public doesnt do much in our case)
-
 ### The ``assume`` Directive
 This is required so that the assembler knows to what segment to write the variables to. If omited, the assembler will think that whatever segment was the declared first in the file is the data segment, which will affect the addresses of variables. That is to say: **ignoring the ``assume`` directive can result is data being written to the wrong segment, potentially corrupting information**. To prevent this, always use the ``assume ds:NAME_OF_YOUR_DATA_SEGMENT`` directive in the beggining of any code segment declaration:
 
 ```
-CODE_SEGMENT segment para public
+CODE_SEGMENT segment para
     assume ds:DATA_SEGMENT
     ; The actual code goes here
 CODE_SEGMENT ends
