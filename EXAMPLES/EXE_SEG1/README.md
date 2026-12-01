@@ -84,11 +84,11 @@ SEGMENT_NAME ends
 
 In the example we have segments with names like "CODE_SEGMENT","DATA_SEGMENT",... and so on, but there's absolutely no reason why you *have* to use those names,  nothing stops you from calling your segments "CHEESE", "PATTY" or "TOMATO_SLICE". You can name a segment whathever you want... as long as it doesn't use reserved names by the assembler, that is.
 
-While a segment declaration like the one above might be enough for some cases, the example actually makes use of additional operands besides the segment name, let's take a look at...
+While a segment declaration like the one above might be enough for some cases, the example actually makes use of additional operands besides the segment name, so now let's take a look at...
 
 ### The Segment Alingment Operands
 
-Look at these 3 segment declaration:
+Look at these 3 segment declarations:
 
 ```
 STACK_SEGMENT segment para stack
@@ -133,7 +133,9 @@ Almost all of the aligment operands waste a certain amount of space, however ``b
 
 If unsure which one to pick, *I'll suggest you to stick with ``para`` for paragraph alingment*, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values (you can always know for sure that offset 0000h is the first value of a particular segment).
 
-If you omit the aligment operand, the assembler will still use paragraph aligment by default. Note that, while the first segment might be use an alingment different from ``para``, MS-DOS will still place the first declared segment in a paragraph boundary, which is standard behavior.
+If you omit the aligment operand, the assembler will still use paragraph aligment, which is the default. With this in mind, you might be considering to just ignore the aligment operand altogether, but I still highly recommend you keep it, so that anybody else who reads your code knows *for sure* what kind of alingment your segments use.
+
+One last important thing to note: while the first segment might be use an alingment different from ``para``, *MS-DOS will still place the first declared segment in a paragraph boundary*, which is standard behavior.
 
 ### The Segment ``stack`` Operand
 
@@ -145,24 +147,29 @@ STACK_SEGMENT segment para stack
 STACK_SEGMENT ends
 ```
 
-For this segment is important to declare the ``stack`` operand so that our assembler knows that this is the segment we want to use for our program's stack; omiting it will result in a **"No stack defined"** warning in the assembler output, leaving the segment unused (unless we manually set the stack ourselves, which defeats the purpose of using EXE files in the first place).
+For this segment is important to declare the ``stack`` operand so that our assembler knows that this is the segment we want to use for our program's stack; omiting it will result in a **"No stack defined"** warning in the assembler output, leaving the segment unused (unless we manually set the stack registes ourselves, which can be done, but defeats the purpose of using EXE files in the first place).
 
 ### The Segment ``public`` Operand
 
+Look at this example:
+
 ```
-DATA_SEGMENT segment para public
-    ; Program variables
-DATA_SEGMENT ends
+CODE_SEGMENT segment para public
+    ; First piece of code
+CODE_SEGMENT ends
 
 CODE_SEGMENT segment para public
-    ; Program code
+    ; Second piece of code
 CODE_SEGMENT ends
 ```
 
-Since we're using JWasm as both an assembler and linker, this operand doesn't seem to do anything and can be ignored.
+Both share the ``public`` operand, which is meant for joining more than one segment with the same name into a single one (So that both piecs of code combine into the same segment). Since we're using JWasm as both an assembler and linker, this operand doesn't do anything and can be ignored. Moreover, the example doesn't more than one declaration for stack, data or code segments.
+
+**I would still highly recommend you to keep these operands in the segment declaration;** this can
+
+yet again we do this to make it very clear that you can
 (We need to add something about why are segment declared that way in the program (mostly backwards compatibility))
 (Explain why public doesnt do much in our case)
-I would still hihgly recommend you to keep these operands.
 
 ### The ``assume`` Directive
 This is required so that the assembler knows to what segment to write the variables to. If omited, the assembler will think that whatever segment was the declared first in the file is the data segment, which will affect the addresses of variables. That is to say: **ignoring the ``assume`` directive can result is data being written to the wrong segment, potentially corrupting information**. To prevent this, always use the ``assume ds:NAME_OF_YOUR_DATA_SEGMENT`` directive in the beggining of any code segment declaration:
@@ -170,7 +177,7 @@ This is required so that the assembler knows to what segment to write the variab
 ```
 CODE_SEGMENT segment para public
     assume ds:DATA_SEGMENT
-    ; Program code
+    ; The actual code goes here
 CODE_SEGMENT ends
 ```
 
