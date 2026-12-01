@@ -12,7 +12,7 @@ DATA_SEGMENT ends
 
 CODE_SEGMENT segment para
 
-    assume ds:DATA_SEGMENT
+    assume cs:CODE_SEGMENT, ds:DATA_SEGMENT
 main proc
     mov ax, ds
     mov bx, DATA_SEGMENT

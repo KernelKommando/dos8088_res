@@ -139,7 +139,6 @@ If you omit the aligment operand, the assembler will still use paragraph aligmen
 One last important thing to note: while the first segment might be use an alingment different from ``para``, *MS-DOS will still place the first declared segment in a paragraph boundary*, which is standard behavior.
 
 ### The Segment ``stack`` Operand
-
 Consider this stack segment declaration:
 
 ```
@@ -151,7 +150,7 @@ STACK_SEGMENT ends
 For this segment is important to declare the ``stack`` operand so that our assembler knows that this is the segment we want to use for our program's stack; omiting it will result in a **"No stack defined"** warning in the assembler output, leaving the segment unused (unless we manually set the stack registes ourselves, which can be done, but defeats the purpose of using EXE files in the first place).
 
 ### The ``assume`` Directive
-This is required so that the assembler knows to what segment to write the variables to. If omited, the assembler will think that whatever segment was the declared first in the file is the data segment, which will affect the addresses of variables. That is to say: **ignoring the ``assume`` directive can result is data being written to the wrong segment, potentially corrupting information**. To prevent this, always use the ``assume ds:NAME_OF_YOUR_DATA_SEGMENT`` directive in the beggining of any code segment declaration:
+This is required so that the assembler knows to what segment to write the variables to. If omited, the assembler will think that whatever segment was the declared first in the file is the data segment, which will affect the addresses of variables. That is to say: **ignoring the ``assume`` directive can result in data being written to the wrong segment, potentially corrupting information**. To prevent this, always use the ``assume ds:NAME_OF_YOUR_DATA_SEGMENT`` directive in the beggining of every code segment declaration:
 
 ```
 CODE_SEGMENT segment para
@@ -160,8 +159,16 @@ CODE_SEGMENT segment para
 CODE_SEGMENT ends
 ```
 
-(Edit the code to assume CS too)
-(Mention that we dont dont hve to assume CS or SS, but might be necesary for older aseemblers)
+This works well in JWasm, but in order to ensure broad compatibility with older assemblers like MASM/TASM, we have to add an additional parameter for CS in the assume directive, that tells the assembler to assume the current code segment (JWasm does this automatically for the code segment, and as stated before, doesn't require it):
+
+```
+CODE_SEGMENT segment para
+    assume cs:CODE_SEGMENT, ds:DATA_SEGMENT     ; Assume current code segment for TASM/MASM compatibility
+    ; The actual code goes here
+CODE_SEGMENT ends
+```
+
+The ``assume`` directive should always go at the very beggining of the code segment, before any procedure declarations or code. JWasm isn't to picky about this, but placing the assume directive inside a procedure declaration with MASM/TASM results in "unreachable CS from code segment" errors.
 
 ### Directive ``near`` with ``proc`` directive
 
