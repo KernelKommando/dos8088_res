@@ -1,0 +1,30 @@
+# MS-DOS EXE with Additional Segment Definitions
+This is a simple "Hello World" style example that displays a small message and exits to DOS.
+
+## How to Assemble this Example with JWasm?
+Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's PATH variable:
+
+ 1. Download the ASM file, and the build script (``BUILD.BAT`` for Windows/DOS or ``build.sh`` for linux[^1]). Make sure both files are in the same folder
+ 2. Run the script, and a EXE file should appear in the same folder... that's our program!
+
+[^1]: Make build.sh executable with ``chmod +x build.sh`` command on a terminal instance, otherwise it won't work.
+
+## Notes on this example
+This example has more than one segment declaration. The ones at the beggining are for...
+
+When you use segment declarations, not only you can name segments whatever you want, you can store on segments whatever you want, be it data or code. In this case, the segment defined as TEMP_SEGMENT
+
+Since the TEMP_SEGMENT has intentionally been defined as the last segment in the program, it suddenly has a surprinsing large amount of use cases. Just to mention a few:
+ - In this example, it stores a basic initalization routine that runs only once in the entirety of the program's lifetime
+ - Once executed, the initalization routine is no longer needed. We can point one of our segment poiters to TEMP_SEGMENT, and store more information outside our data, stack or code segment. We can safely overwrite this code and store anything else we want in segment, like large text files or use it as a framebuffer.
+ - Since this is the last segment on our program, we know for sure that there's nothing else above our program and that we can safely use all the memory from here... all the way up the 640k barrier. We can use use this area to store data for a simple bump allocator.
+ - We can use TEMP_SEGMENT to figure the size of our program, which is a very important thing to know since there are a few DOS fucntions that rely on it.
+
+There's nothing stopping you from declaring more segments
+
+So far all the other the simpler EXE examples have used the ".small" memory model, It uses the .large memory model,
+
+make sure to always use the "far" ____ on every procedure you define, this ensures that all code segments in your program can call said fucntion from anywhere in the program. However, if you are 100% sure that these procedures are going to be called
+
+Omiting near or
+
