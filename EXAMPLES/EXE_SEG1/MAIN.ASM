@@ -14,10 +14,10 @@ CODE_SEGMENT segment para
 
     assume cs:CODE_SEGMENT, ds:DATA_SEGMENT
 main proc
-    mov ax, ds
-    mov bx, DATA_SEGMENT
-    mov ds, bx
-    mov PSP, ax
+    mov bx, ds
+    mov ax, DATA_SEGMENT
+    mov ds, ax
+    mov PSP, bx
 
     mov dx, OFFSET helloWorld
     mov ah, 009h

@@ -170,3 +170,34 @@ CODE_SEGMENT ends
 
 The ``assume`` directive should always go at the very beggining of the code segment, before any procedure declarations or code. JWasm isn't to picky about this, but placing the assume directive inside a procedure declaration with MASM/TASM results in "unreachable CS from code segment" errors.
 
+### Loading the Data Segment Value Into a Register
+Using ``@DATA`` with custom segment definitions causes the assembler to read data from the first declared segment which might or might not be the intended data segment. To prevent memory corruption, *use the segment name instead*. If our intended data segment is called DATA_SEGMENT then do:
+
+```
+mov ax, DATA_SEGMENT
+mov ds, ax
+```
+
+When using custom segment definitions, the assembler can't really tell on its own if a segment is meant for data or code. This means that you can store both data and code in any segment you wish, but this also means that we have to reload the data register on top of having to set the assume directive to the desired segment.
+
+For example, if you want to write to a variable stored in the code segment using the Data segment register, you must assume ds:CODE_SEGMENT, then load the segment to any register using the segment name as the immediate value: ``mov ax, CODE_SEGMENT``. It would be something like this:
+
+```
+assume cs:CODE_SEGMENT, ds:CODE_SEGMENT ; Assume that CODE_SEGMENT contains our data
+push ds                                 ; Save DS
+mov ax, CODE_SEGMENT                    ; Load CODE_SEGMENT value to AX
+mov ds, ax                              ; Put it on DS
+mov ax, 0FFFFh
+mov codeSegmentVar, ax                  ; Write the desired values
+pop ds                                  ; Restore DS
+assume cs:CODE_SEGMENT, ds:DATA_SEGMENT ; Restore to previous assume directive
+```
+
+A much easier alternative is to just use a prefix (like CS or ES) on the desired variable, this way we dont have to save and restore DS, and can avoid messing with ``assume``:
+
+```
+assume cs:CODE_SEGMENT, ds:DATA_SEGMENT
+...
+mov ax, 0FFFFh
+mov cs:codeSegmentVar, ax
+```
