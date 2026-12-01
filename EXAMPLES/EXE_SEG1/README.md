@@ -170,6 +170,3 @@ CODE_SEGMENT ends
 
 The ``assume`` directive should always go at the very beggining of the code segment, before any procedure declarations or code. JWasm isn't to picky about this, but placing the assume directive inside a procedure declaration with MASM/TASM results in "unreachable CS from code segment" errors.
 
-### Directive ``near`` with ``proc`` directive
-
-

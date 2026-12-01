@@ -1,5 +1,5 @@
 .8086
-.model large
+.model small
 
 STACK_SEGMENT segment para stack
     db 100h dup (0)
@@ -20,17 +20,12 @@ main proc
     mov PSP, ax
 
     mov dx, OFFSET helloWorld
-    call displayText
+    mov ah, 009h
+    int 21h
 
     mov ax, 04C00h
     int 21h
 main endp
-
-displayText proc near
-    mov ah, 009h
-    int 21h
-    ret
-displayText endp
 
 CODE_SEGMENT ends
 

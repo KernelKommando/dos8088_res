@@ -27,6 +27,19 @@ This is required so that the assembler knows to what segment to write the variab
 (Edit the code to assume CS too)
 (Mention that we dont dont hve to assume CD or SS, but might be necesary for older aseemblers)
 
-### Directive ``near`` with ``proc`` directive
+### Directive ``near`` and ``far`` with ``proc`` directive
+In the code you will find a procedure like this one:
 
+```
+displayText proc near
+    mov ah, 009h
+    int 21h
+    ret
+displayText endp
+```
+
+This procedure definition has the additional ``near`` operand. The only purpose of this
+If you omit the near operand in JWAMS
+
+Omiting the near operand in MASM/TASM results in a **"Foward reference needs override"** error.
 
