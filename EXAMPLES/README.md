@@ -5,4 +5,5 @@
  - [BOOTSCTR: Boot Sector Example](BOOTSCTR/)
 
  - [EXE: MS-DOS EXE Executable Example](EXE/)
- - [EXESEG: MS-DOS EXE Executable With Custom Segment Definitions](EXE_SEG1/)
+ - [EXE_SEG1: MS-DOS EXE Executable With Custom Segment Definitions](EXE_SEG1/)
+ - [EXE_SEG2: MS-DOS EXE Executable with Multiple Code and Data Segments](EXE_SEG2/)

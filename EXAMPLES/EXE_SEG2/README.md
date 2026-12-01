@@ -1,4 +1,4 @@
-# MS-DOS EXE with Additional Segment Definitions
+# MS-DOS EXE Executable with Multiple Code and Data Segments
 This is a simple "Hello World" style example that displays a small message and exits to DOS.
 
 ## How to Assemble this Example with JWasm?

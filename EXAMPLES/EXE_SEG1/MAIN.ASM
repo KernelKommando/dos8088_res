@@ -7,7 +7,7 @@ STACK_SEGMENT ends
 
 DATA_SEGMENT segment para
     PSP dw 0
-    helloWorld db "Nobody needs more than 640k of RAM.",'$'
+    helloWorld db "MS-DOS EXE Executable With Custom Segment Definitions",'$'
 DATA_SEGMENT ends
 
 CODE_SEGMENT segment para
