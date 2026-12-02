@@ -159,7 +159,11 @@ CODE_SEGMENT segment para
 CODE_SEGMENT ends
 ```
 
-This works well in JWasm, but in order to ensure broad compatibility with older assemblers like MASM/TASM, we have to add an additional parameter for CS in the assume directive, that tells the assembler to assume the current code segment (JWasm does this automatically for the code segment, and as stated before, doesn't require it):
+The ``assume`` directive should always go at the very beggining of the code segment, before any procedure declarations or code.
+
+<details>Notes on MASM/TASM compatibility.
+<summary>
+The prevous code snippet works well in JWasm, as it only needs to know which is the data segment, while the current code segment gets assumed automatically. But, in older assemblers like MASM/TASM, we have to add an additional parameter for CS in the assume directive, that tells the assembler to assume the current code segment:
 
 ```
 CODE_SEGMENT segment para
@@ -168,7 +172,8 @@ CODE_SEGMENT segment para
 CODE_SEGMENT ends
 ```
 
-The ``assume`` directive should always go at the very beggining of the code segment, before any procedure declarations or code. JWasm isn't to picky about this, but placing the assume directive inside a procedure declaration with MASM/TASM results in "unreachable CS from code segment" errors.
+Placing the assume directive inside a procedure declaration with MASM/TASM results in "unreachable CS from code segment" errors. JWasm isn't to picky about this, as it will allow you to place it in the beggining of a procedure declaration.
+</details>
 
 ### Loading the Data Segment Value Into a Register
 Using ``@DATA`` with custom segment definitions causes the assembler to read data from the first declared segment which might or might not be the intended data segment. To prevent memory corruption, *use the segment name instead*. If our intended data segment is called DATA_SEGMENT then do:
@@ -180,24 +185,22 @@ mov ds, ax
 
 When using custom segment definitions, the assembler can't really tell on its own if a segment is meant for data or code. This means that you can store both data and code in any segment you wish, but this also means that we have to reload the data register on top of having to set the assume directive to the desired segment.
 
-For example, if you want to write to a variable stored in the code segment using the Data segment register, you must assume ds:CODE_SEGMENT, then load the segment to any register using the segment name as the immediate value: ``mov ax, CODE_SEGMENT``. It would be something like this:
+For example, if you want to write to a variable stored in the code segment using the Data segment register, you must ``assume ds:CODE_SEGMENT``, then load the segment to any register using the segment name as the immediate value: ``mov ax, CODE_SEGMENT``. It would be something like this:
 
 ```
-assume cs:CODE_SEGMENT, ds:CODE_SEGMENT ; Assume that CODE_SEGMENT contains our data
+assume ds:CODE_SEGMENT                  ; Assume that CODE_SEGMENT contains our data
 push ds                                 ; Save DS
 mov ax, CODE_SEGMENT                    ; Load CODE_SEGMENT value to AX
 mov ds, ax                              ; Put it on DS
 mov ax, 0FFFFh
 mov codeSegmentVar, ax                  ; Write the desired values
 pop ds                                  ; Restore DS
-assume cs:CODE_SEGMENT, ds:DATA_SEGMENT ; Restore to previous assume directive
+assume ds:DATA_SEGMENT                  ; Restore to previous assume directive
 ```
 
-A much easier alternative is to just use a prefix (like CS or ES) on the desired variable, this way we dont have to save and restore DS, and can avoid messing with ``assume``:
+A much easier alternative is to just use a prefix (like CS or ES) on the desired variable, this way we dont have to save and restore DS, and can avoid messing with ``assume`` in the first place:
 
 ```
-assume cs:CODE_SEGMENT, ds:DATA_SEGMENT
-...
 mov ax, 0FFFFh
 mov cs:codeSegmentVar, ax
 ```

@@ -12,7 +12,7 @@ Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's
 ## Notes on this example
 
 ### Declaring the Same Segment Multiple Times
-This example has more than one segment declaration with the same name. The assembler joins all of the segments with the same name into a single one in the final EXE. We can do a lot a very neat things with this. For one, we can add a small section at the beggining like this:
+This example has more than one segment declaration with the same name. The assembler joins all of the segments with the same name into a single one in the final EXE. We can do a lot a very neat things with this. For one, we can add a small section at the beggining of the ASM file, like this:
 
 ```
 CODE_SEGMENT segment para
@@ -28,7 +28,7 @@ TEMP_SEGMENT segment para
 TEMP_SEGMENT ends
 ```
 
-Pretty much all these declaration don't actually contain anything,  instead
+Pretty much all these declaration don't actually contain anything. Their real purpuse is to ensure that this specific order of the segments gets respected in the generated EXE (In other words, the order in which we defined those segments takes more prioriry becasue we defined them at the very beggining of the ASM file). You can declare segments in any order anywhere else in the ASM file and not have to worry about messing the segment order.
 
 
 The second use case is to define

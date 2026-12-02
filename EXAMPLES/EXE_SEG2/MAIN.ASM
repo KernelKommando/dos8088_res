@@ -31,7 +31,7 @@ DATA_SEGMENT segment para
 DATA_SEGMENT ends
 
 TEMP_SEGMENT segment para
-    assume cs:TEMP_SEGMENT, ds:DATA_SEGMENT
+    assume ds:DATA_SEGMENT
 entrypoint proc far
     mov ax, ds
     mov bx, DATA_SEGMENT
@@ -42,7 +42,7 @@ entrypoint endp
 TEMP_SEGMENT ends
 
 CODE_SEGMENT segment para
-    assume cs:CODE_SEGMENT, ds:DATA_SEGMENT
+    assume ds:DATA_SEGMENT
 main proc far
     mov dx, OFFSET programName
     mov ah, 009h
