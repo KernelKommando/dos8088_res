@@ -10,21 +10,30 @@ Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's
 [^1]: Make build.sh executable with ``chmod +x build.sh`` command on a terminal instance, otherwise it won't work.
 
 ## Notes on this example
-This example has more than one segment declaration. The ones at the beggining are for...
 
-When you use segment declarations, not only you can name segments whatever you want, you can store on segments whatever you want, be it data or code. In this case, the segment defined as TEMP_SEGMENT
+### Declaring the Same Segment Multiple Times
+This example has more than one segment declaration with the same name. The assembler joins all of the segments with the same name into a single one
 
-Since the TEMP_SEGMENT has intentionally been defined as the last segment in the program, it suddenly has a surprinsing large amount of use cases. Just to mention a few:
+
+The ones at the beggining ensure that segment order of the segments remains
+
+In this case, the TEMP_SEGMENT has intentionally been defined as the last segment in the program, it suddenly has a surprinsing large amount of use cases. Just to mention a few:
  - In this example, it stores a basic initalization routine that runs only once in the entirety of the program's lifetime
  - Once executed, the initalization routine is no longer needed. We can point one of our segment poiters to TEMP_SEGMENT, and store more information outside our data, stack or code segment. We can safely overwrite this code and store anything else we want in segment, like large text files or use it as a framebuffer.
  - Since this is the last segment on our program, we know for sure that there's nothing else above our program and that we can safely use all the memory from here... all the way up the 640k barrier. We can use use this area to store data for a simple bump allocator.
  - We can use TEMP_SEGMENT to figure the size of our program, which is a very important thing to know since there are a few DOS fucntions that rely on it.
 
-There's nothing stopping you from declaring more segments
+There's nothing stopping you from declaring more segments!
 
+### Far and Near Procedures
 So far all the other the simpler EXE examples have used the ".small" memory model, It uses the .large memory model,
 
-make sure to always use the "far" ____ on every procedure you define, this ensures that all code segments in your program can call said fucntion from anywhere in the program. However, if you are 100% sure that these procedures are going to be called
+*Try to always use the ``far`` operand on every procedure that has to be called or jumped to*, this ensures that:
+ - All code segments in your program can call said code from anywhere in the program without corrupting the stack.
+ - Makes the assembler handle far/near jumps automatically
+
+However, if you are 100% sure that these procedures are going to be called from the current segment only, then by a
+This can save a few bytes of code
 
 Omiting near or
 

@@ -44,12 +44,15 @@ main proc far
     mov dx, OFFSET programName
     mov ah, 009h
     int 21h
+    jmp exitSuccess
+main endp
 
+exitSuccess proc far
     mov ax, 04C00h
     int 21h
-main endp
+exitSuccess endp
+
 CODE_SEGMENT ends
 
-; exitSuccess proc far
 
 end entrypoint
