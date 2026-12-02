@@ -12,7 +12,6 @@ DATA_SEGMENT segment para
 DATA_SEGMENT ends
 
 STACK_SEGMENT segment para stack
-    db 100h dup (0)
 STACK_SEGMENT ends
 
 TEMP_SEGMENT segment para
@@ -22,13 +21,17 @@ TEMP_SEGMENT ends
 ;    Main Program
 ; ###################
 
+STACK_SEGMENT segment para stack
+    db 100h dup (0)
+STACK_SEGMENT ends
+
 DATA_SEGMENT segment para
     PSP dw 0
     programName db "MS-DOS EXE with Additional Segment Definitions.",'$'
 DATA_SEGMENT ends
 
 TEMP_SEGMENT segment para
-    assume cs:CODE_SEGMENT, ds:DATA_SEGMENT
+    assume cs:TEMP_SEGMENT, ds:DATA_SEGMENT
 entrypoint proc far
     mov ax, ds
     mov bx, DATA_SEGMENT

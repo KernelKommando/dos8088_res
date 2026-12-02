@@ -12,7 +12,26 @@ Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's
 ## Notes on this example
 
 ### Declaring the Same Segment Multiple Times
-This example has more than one segment declaration with the same name. The assembler joins all of the segments with the same name into a single one
+This example has more than one segment declaration with the same name. The assembler joins all of the segments with the same name into a single one in the final EXE. We can do a lot a very neat things with this. For one, we can add a small section at the beggining like this:
+
+```
+CODE_SEGMENT segment para
+CODE_SEGMENT ends
+
+DATA_SEGMENT segment para
+DATA_SEGMENT ends
+
+STACK_SEGMENT segment para stack
+STACK_SEGMENT ends
+
+TEMP_SEGMENT segment para
+TEMP_SEGMENT ends
+```
+
+Pretty much all these declaration don't actually contain anything,  instead
+
+
+The second use case is to define
 
 
 The ones at the beggining ensure that segment order of the segments remains
@@ -26,7 +45,7 @@ In this case, the TEMP_SEGMENT has intentionally been defined as the last segmen
 There's nothing stopping you from declaring more segments!
 
 ### Far and Near Procedures
-So far all the other the simpler EXE examples have used the ".small" memory model, It uses the .large memory model,
+So far all the other the simpler EXE examples have used the ``.small`` memory model, but this one uses the ``.large`` memory model,
 
 *Try to always use the ``far`` operand on every procedure that has to be called or jumped to*, this ensures that:
  - All code segments in your program can call said code from anywhere in the program without corrupting the stack.
