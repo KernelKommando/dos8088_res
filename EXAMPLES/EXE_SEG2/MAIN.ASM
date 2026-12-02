@@ -2,7 +2,7 @@
 .model large
 
 ; ###################
-; Segment Definitions
+;   Segment Order
 ; ###################
 
 CODE_SEGMENT segment para

@@ -28,21 +28,20 @@ TEMP_SEGMENT segment para
 TEMP_SEGMENT ends
 ```
 
-Pretty much all these declaration don't actually contain anything. Their real purpuse is to ensure that this specific order of the segments gets respected in the generated EXE (In other words, the order in which we defined those segments takes more prioriry becasue we defined them at the very beggining of the ASM file). You can declare segments in any order anywhere else in the ASM file and not have to worry about messing the segment order.
+Pretty much all these declarations don't actually contain anything. The first segment declarations on the ASM file take priority, and the assembler will arrange the segments within the EXE following the order in which these were declared. *The real purpose of these section is to ensure that this specific segment order gets respected throughout the entire project*. This means that now you can declare more segments of the same name anywhere else in the ASM file and in any order, while not having to worry about messing the segment order.
 
+The second use case is to define data and code in different ASM files included in the project. As stated before, the assembler will join every segment of the same name into a single one. For example, you don't have to be forced to make a massive data segment definition that stores every single variable in your program; instead, you can create multiple data segment declarations for each unit of code that needs it, this makes the whole project look cleaner and makes it easier to parse. You can even do this across multiple ASM files and the assembler will still pack them all in a single segment in the EXE.
 
-The second use case is to define
+### Declaring Addtional Segments
+Just like you are *not* forced to use a segment for data or code only, you are also not forced to only use the standard 3 types of segment; you can make additional segments for other purposes as well. You can have second data segment for storing strings only while the main data segment is used for variables, an additional code segment in case you main code segment runs out of space or an special segment.
 
+This particular example includes an additional TEMP_SEGMENT, which has a few interesting properties. In this case, the TEMP_SEGMENT has intentionally been defined as the last segment in the program, which opens up a surprising amount of posibilities. Just to mention a few:
+ - In this example, it stores a basic initalization routine that runs once in the entirety of the program's lifetime. This routine just sets up the DS register to the DATA_SEGMENT and saves the PSP segment value to it.
+ - Once the initalization routine is executed and the CPU starts executing code in the CODE_SEGMENT, the initalization routine is no longer needed and we can  overwrite its contents safely. We can point one of our segment poiters to TEMP_SEGMENT, and store more information outside our data, stack or code segments. Examples may include storing large text files or using it as a framebuffer... we can fill all the of 64 kilobytes of space in the TEMP_SEGMENT!
+ - But why limit ourselves to 64k? Since this is the last segment on our program, we know for sure that *there's absolutely nothing else above our program*. This means that we can safely use all of the memory from here... all the way up the 640k barrier. We can use all this free memory for things like a simple bump allocator and such.
+ - We can use TEMP_SEGMENT to figure the size of our program in RAM, which is a very important thing to know since there are a few DOS functions that rely on it.
 
-The ones at the beggining ensure that segment order of the segments remains
-
-In this case, the TEMP_SEGMENT has intentionally been defined as the last segment in the program, it suddenly has a surprinsing large amount of use cases. Just to mention a few:
- - In this example, it stores a basic initalization routine that runs only once in the entirety of the program's lifetime
- - Once executed, the initalization routine is no longer needed. We can point one of our segment poiters to TEMP_SEGMENT, and store more information outside our data, stack or code segment. We can safely overwrite this code and store anything else we want in segment, like large text files or use it as a framebuffer.
- - Since this is the last segment on our program, we know for sure that there's nothing else above our program and that we can safely use all the memory from here... all the way up the 640k barrier. We can use use this area to store data for a simple bump allocator.
- - We can use TEMP_SEGMENT to figure the size of our program, which is a very important thing to know since there are a few DOS fucntions that rely on it.
-
-There's nothing stopping you from declaring more segments!
+There's nothing stopping you from declaring additional segments! The sky is the limit! (well, actually the 640k barrier IS the limit but you get the picture).
 
 ### Far and Near Procedures
 So far all the other the simpler EXE examples have used the ``.small`` memory model, but this one uses the ``.large`` memory model,
