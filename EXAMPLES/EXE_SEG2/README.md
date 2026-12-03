@@ -44,14 +44,37 @@ This particular example includes an additional TEMP_SEGMENT, which has a few int
 There's nothing stopping you from declaring additional segments! The sky is the limit! (well, actually the 640k barrier IS the limit but you get the picture).
 
 ### Far and Near Procedures
-So far all the other the simpler EXE examples have used the ``.small`` memory model, but this one uses the ``.large`` memory model,
+This example contains code in two separate segments. The TEMP_SEGMENT contains the initalization code, then jumps to the main program code in the CODE_SEGMENT. But since both are located in two separate code segments, the assembler not only has to know the offset, but also the segment of said procedure. The assembler can handle this on its own, we just have to declare procedures with the ``far`` operand, like this:
 
-*Try to always use the ``far`` operand on every procedure that has to be called or jumped to*, this ensures that:
- - All code segments in your program can call said code from anywhere in the program without corrupting the stack.
- - Makes the assembler handle far/near jumps automatically
+```
+procedureName proc far
+    ; The actual procedure code goes here
+    ret             ; Add the return (if it's a function).
+procedureName endp
+```
 
-However, if you are 100% sure that these procedures are going to be called from the current segment only, then by a
-This can save a few bytes of code
+This does many things:
+ - The RET (return) instruction automatically becomes a RETF (far return).
+ - The assembler knows that this code could be located in a separate segment. If we jump to this procedure from another segment, a far jump is generated in the code, so the machine code has both segment and offset encoded into it. A very similar thing happens when you call this procedure, the generated call opcode in the machine code must also specify both segment and offset. The far call saves the current segment and offset on the stack once executed.
+ - Since every call must contain both a segment and offser value, the far return discards two 16-bit values on the stack instead of just one.
+ - If you call this procedure from the same segment however
 
-Omiting near or
+So, when working with multiple code segments, *try to always use the ``far`` operand on every procedure that has to be called or jumped to*, this ensures that:
+ - The procedure declaration in your program can be called from any code segment in the program.
+ - All functions return to the right address properly without corrupting the stack.
+
+However, if you are 100% sure that a procedure is going to be called/jumped from the current segment only, then by all means go ahead and use
+This can save you a few bytes of code, but that's it.
+
+Up to this point, all the other the simpler EXE examples in this repository have used the ``.small`` memory model, but this one uses the ``.large`` memory model. This way, if you omit the ``near`` or ``far`` operands in procedure declarations, the assembler will treat all procedures are ``far`` by default.
+
+
+
+    -When using multiple conde segments, Its recommned to use the .large memory model and use far declarations on all procuderes.
+    -This ensures that the assmebler always generates far returns for all functions and the generated calls alwasy take this into account by generating the appropiate far calls or short calls with an addtitional push cs
+    -Use the near operand when you are absolutely sure that the procedures is never going to be called or jumped from another segment. Rememeber that trying to call a procedure with the near operand from another segment results in an error.
+    -Also recommneded to use .large memory model so that all calls in the ASM file are r
+    -Put code examples of how this is handled with far calls
+    -JWasm esta generando far calls y fat returns en todos los procedures. This happens dues to the large memory model defaults all calls to
+
 
