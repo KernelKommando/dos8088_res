@@ -79,13 +79,3 @@ This ensures that the RET (return) remains a near return and that all calls to i
 
 Up to this point, all the other the simpler EXE examples in this repository have used the ``.small`` memory model, but this one uses the ``.large`` memory model. This way, if you omit the ``near`` or ``far`` operands in procedure declarations, the assembler will treat all procedures without an operand as ``far`` by default.
 
-
-
-    -When using multiple conde segments, Its recommned to use the .large memory model and use far declarations on all procuderes.
-    -This ensures that the assmebler always generates far returns for all functions and the generated calls alwasy take this into account by generating the appropiate far calls or short calls with an addtitional push cs
-    -Use the near operand when you are absolutely sure that the procedures is never going to be called or jumped from another segment. Rememeber that trying to call a procedure with the near operand from another segment results in an error.
-    -Also recommneded to use .large memory model so that all calls in the ASM file are r
-    -Put code examples of how this is handled with far calls
-    -JWasm esta generando far calls y fat returns en todos los procedures. This happens dues to the large memory model defaults all calls to
-
-
