@@ -10,6 +10,7 @@ Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's
 [^1]: Make build.sh executable with ``chmod +x build.sh`` command on a terminal instance, otherwise it won't work.
 
 ## Notes on EXE Files with Custom Segments
+In order to understand this example, you must be familiar with how to make a simple MS-DOS EXE, you can find that [here](../EXE).
 
 ### Segment Declarations
 Unlike the basic segmented executable with simple ``.stack``, ``.data`` and ``.code`` directives, this example uses the ``segment`` directive to enforce more control over how the assembler puts togheter the segments in the EXE and how MS-DOS loads these in memory. I highly suggest you to [take a look at the assembly code](MAIN.ASM) to see how the segment directive is used.
