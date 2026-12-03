@@ -249,7 +249,7 @@ Following the example in the image above, if we want to see the PSP contents of 
 **BIOS MEM** - Shows the BIOS memory blocks (typically above F000:0000)
 
 ## Video Debug Overlay
-This is a feature that allows you to see the current VGA/EGA Palette alongsinde other detail within the main emulator window. To enable it, go to the emulator window menubar and then to "Debug" -> "Video Debug Overlay".
+This is a feature that allows you to see the current VGA/EGA Palette alongside other detail within the main emulator window. To enable it, go to the emulator window menubar and then to "Debug" -> "Video Debug Overlay".
 
 ![Main debugger Window](res/dosbox-x-video-overlay.png)
 
