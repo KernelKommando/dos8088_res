@@ -11,7 +11,7 @@ Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's
 
 ## Notes on EXE Files
  - MS-DOS can set different values to segment registers before the program starts. Unlike a COM executable, registers CS, DS/ES, and SS all have different values at startup.
- This example uses the ``.stack``, ``.data`` and ``.code`` directives. When DOS loads the EXE into memory, it first places the PSP segment, followed by the code segment, then the data segment and lastly, the stack segment. In this particular example, MS-DOS will always place the segments in this order regardless of where in the ASM file the directives were declared.
+ This example uses the ``.stack``, ``.data`` and ``.code`` directives. When DOS loads the EXE into memory, it first places the PSP segment, followed by the code segment, then the data segment and lastly, the stack segment. In this particular example, MS-DOS will always place the segments in this order regardless of where in the ASM file the directives were defined.
 
 <details>
 <summary>Here's how the EXE appears in RAM once loaded in memory</summary>

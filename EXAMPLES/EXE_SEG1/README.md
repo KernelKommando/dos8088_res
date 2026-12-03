@@ -12,10 +12,10 @@ Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's
 ## Notes on EXE Files with Custom Segments
 In order to understand this example, you must be familiar with how to make a simple MS-DOS EXE, you can find that [here](../EXE).
 
-### Segment Declarations
-Unlike the basic segmented executable with simple ``.stack``, ``.data`` and ``.code`` directives, this example uses the ``segment`` directive to enforce more control over how the assembler puts togheter the segments in the EXE and how MS-DOS loads these in memory. I highly suggest you to [take a look at the assembly code](MAIN.ASM) to see how the segment directive is used.
+### Segment definitions
+Unlike a basic segmented executable with simple ``.stack``, ``.data`` and ``.code`` directives, this example uses the ``segment`` directive to enforce more control over how the assembler puts togheter the segments in the EXE and how MS-DOS loads these in memory. I highly suggest you to [take a look at the assembly code](MAIN.ASM) to see how the segment directive is used.
 
-The order in which the segments are declared matters. In this particular example, the stack comes first, then the data segment, with the code segment placed at the end, which is different from typical order used in EXEs (code segment, then data segment and stack segment at the end). When MS-DOS loads the EXE into RAM, the PSP segment is placed under whatever segment was declared first in the ASM file.
+The order in which the segments are defined matters. In this particular example, the stack comes first, then the data segment, with the code segment placed at the end, which is different from typical order used in EXEs (code segment, then data segment and stack segment at the end). When MS-DOS loads the EXE into RAM, the PSP segment is placed under whatever segment was defined first in the ASM file.
 
 <details>
 <summary> Here's how the EXE might appear in RAM once loaded in memory </summary>
@@ -75,9 +75,9 @@ Segm:Offset   Data(Opcode)        CPU Instruction
 
 </details>
 
-You can play with the ASM file yourself and rearrange the segment declarations to get other combinations (data, then stack and code at the end, for example). Working with EXEs and custom segments is a little bit like making your own hamburger, you ultimately decide what ingredients to put and in what order (no, this will not be the last time we talk about food).
+You can play with the ASM file yourself and rearrange the segment definitions to get other combinations (data, then stack and code at the end, for example). Working with EXEs and custom segments is a little bit like making your own hamburger, you ultimately decide what ingredients to put and in what order (no, this will not be the last time we talk about food).
 
-In its most basic form, a segment can be declared this way:
+In its most basic form, a segment can be defined this way:
 
 ```
 SEGMENT_NAME segment
@@ -87,11 +87,11 @@ SEGMENT_NAME ends
 
 In the example we have segments with names like "CODE_SEGMENT","DATA_SEGMENT",... and so on, but there's absolutely no reason why you *have* to use those names,  nothing stops you from calling your segments "CHEESE", "PATTY" or "TOMATO_SLICE". You can name a segment whathever you want... as long as it doesn't use reserved names by the assembler, that is.
 
-While a segment declaration like the one above might be enough for some cases, the example actually makes use of additional operands besides the segment name, so now let's take a look at...
+While a segment definition like the one above might be enough for some cases, the example actually makes use of additional operands besides the segment name, so now let's take a look at...
 
 ### The Segment Alignment Operands
 
-Look at these 3 segment declarations:
+Look at these 3 segment definitions:
 
 ```
 STACK_SEGMENT segment para stack
@@ -141,10 +141,10 @@ If unsure which one to pick, **I'll suggest you to stick with ``para`` for parag
 
 If you omit the aligment operand, the assembler will still use paragraph aligment, which is the default. With this in mind, you might be considering to just ignore the aligment operand altogether, but I still highly recommend you keep it, so that anybody else who reads your code knows *for sure* what kind of alignment your segments use.
 
-One last important thing to note: while the first segment might be use an alignment different from ``para``, *MS-DOS will still place the first declared segment in a paragraph boundary*, which is standard behavior.
+One last important thing to note: while the first segment might be use an alignment different from ``para``, *MS-DOS will still place the first defined segment in a paragraph boundary*, which is standard behavior.
 
 ### The Segment ``stack`` Operand
-Consider this stack segment declaration:
+Consider this stack segment definition:
 
 ```
 STACK_SEGMENT segment para stack
@@ -152,10 +152,10 @@ STACK_SEGMENT segment para stack
 STACK_SEGMENT ends
 ```
 
-For this segment is important to declare the ``stack`` operand so that our assembler knows that this is the segment we want to use for our program's stack; omiting it will result in a **"No stack defined"** warning in the assembler output, leaving the segment unused (unless we manually set the stack registes ourselves, which can be done, but defeats the purpose of using EXE files in the first place).
+For this segment is important to define the ``stack`` operand so that our assembler knows that this is the segment we want to use for our program's stack; omiting it will result in a **"No stack defined"** warning in the assembler output, leaving the segment unused (unless we manually set the stack registes ourselves, which can be done, but defeats the purpose of using EXE files in the first place).
 
 ### The ``assume`` Directive
-This is required so that the assembler knows to what segment to write the variables to. If omited, the assembler will think that whatever segment was the declared first in the file is the data segment, which will affect the addresses of variables. That is to say: **ignoring the ``assume`` directive can result in data being written to the wrong segment, potentially corrupting information**. To prevent this, always use the ``assume ds:NAME_OF_YOUR_DATA_SEGMENT`` directive in the beggining of every code segment declaration:
+This is required so that the assembler knows to what segment to write the variables to. If omited, the assembler will think that whatever segment was the defined first in the file is the data segment, which will affect the addresses of variables. That is to say: **ignoring the ``assume`` directive can result in data being written to the wrong segment, potentially corrupting information**. To prevent this, always use the ``assume ds:NAME_OF_YOUR_DATA_SEGMENT`` directive in the beggining of every code segment definition:
 
 ```
 CODE_SEGMENT segment para
@@ -164,7 +164,7 @@ CODE_SEGMENT segment para
 CODE_SEGMENT ends
 ```
 
-The ``assume`` directive should always go at the very beggining of the code segment, before any procedure declarations or code.
+The ``assume`` directive should always go at the very beggining of the code segment, before any procedure definitions or code.
 
 <details>
 <summary>Notes on MASM/TASM compatibility.</summary>
@@ -178,12 +178,12 @@ CODE_SEGMENT segment para
 CODE_SEGMENT ends
 ```
 
-Placing the assume directive inside a procedure declaration with MASM/TASM results in "unreachable CS from code segment" errors. JWasm isn't to picky about this, as it will allow you to place it in the beggining of a procedure declaration.
+Placing the assume directive inside a procedure definition with MASM/TASM results in "unreachable CS from code segment" errors. JWasm isn't to picky about this, as it will allow you to place it in the beggining of a procedure definition.
 
 </details>
 
 ### Loading the Data Segment Value Into a Register
-Using ``@DATA`` with custom segment definitions causes the assembler to read data from the first declared segment which might or might not be the intended data segment. **To prevent memory corruption, use the segment name as the immediate value**. If our intended data segment is called DATA_SEGMENT then do:
+Using ``@DATA`` with custom segment definitions causes the assembler to read data from the first defined segment which might or might not be the intended data segment. **To prevent memory corruption, use the segment name as the immediate value**. If our intended data segment is called DATA_SEGMENT then do:
 
 ```
 mov ax, DATA_SEGMENT
