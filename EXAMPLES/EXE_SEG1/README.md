@@ -71,7 +71,8 @@ Segm:Offset   Data(Opcode)        CPU Instruction
 0E17:00000019 C3                  ret
 
 ```
-<summary> Here's how the EXE might appear in RAM once loaded in memory
+<summary>
+Here's how the EXE might appear in RAM once loaded in memory
 </details>
 
 You can play with the ASM file yourself and rearrange the segment declarations to get other combinations (data, then stack and code at the end, for example). Working with EXEs and custom segments is a little bit like making your own hamburger, you ultimately decide what ingredients to put and in what order (no, this will not be the last time we talk about food).
@@ -110,7 +111,7 @@ All of them share the ``para`` operand  (para=paragraph), which indicates how ar
 
 <details>
 ```
-Paragraph aligned (``para`` operand)
+Paragraph aligned ("para" operand)
 
  Segment data                                       ASCII             Notes
  00 00 4E 6F 62 6F 64 79 20 6E 65 65 64 73 20 6D    ..Nobody needs m  ; Data Segment
@@ -119,7 +120,7 @@ Paragraph aligned (``para`` operand)
  8C D8 BB 10 00 8E DB A3 00 00 BA 02 00 E8 05 00    ................  ; Code Segment, begins at offset zero
  B8 00 4C CD 21 B4 09 CD 21 C3 00 00 00 00 00 00    ..L.!...!.......
 
-Byte aligned (``byte`` operand)
+Byte aligned ("byte" operand)
 
  Segment data                                       ASCII             Notes
  00 00 4E 6F 62 6F 64 79 20 6E 65 65 64 73 20 6D    ..Nobody needs m  ; Data Segment
@@ -128,7 +129,8 @@ Byte aligned (``byte`` operand)
  BA 02 00 E8 05 00 B8 00 4C CD 21 B4 09 CD 21 C3    ........L.!...!.
 ```
 Note that in both cases, the code begins with instruction "mov ax, ds" (opcode 8CDCh)
-<summary> Here's an example how the segments appear in the EXE, depending if type of aligment is byte or paragraph (``para``).
+<summary>
+Here's an example how the segments appear in the EXE, depending if type of aligment is byte or paragraph (``para``).
 </details>
 
 Almost all of the aligment operands waste a certain amount of space, however ``byte`` aligment will pack all segments togheter without loosing space.
@@ -173,7 +175,8 @@ CODE_SEGMENT ends
 ```
 
 Placing the assume directive inside a procedure declaration with MASM/TASM results in "unreachable CS from code segment" errors. JWasm isn't to picky about this, as it will allow you to place it in the beggining of a procedure declaration.
-<summary> Notes on MASM/TASM compatibility.
+<summary>
+Notes on MASM/TASM compatibility.
 </details>
 
 ### Loading the Data Segment Value Into a Register
