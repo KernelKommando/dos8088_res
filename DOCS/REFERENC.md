@@ -2,10 +2,10 @@
 
 ## 8088/8086 Assembly
 ### Quick Reference
- - [Complete 8086 instruction set - Quick Reference](https://web.archive.org/web/20261005051927/https://yassinebridi.github.io/asm-docs/8086_instruction_set.html)
- - [Intel x86 JUMP quick reference](https://web.archive.org/web/20240822055105/http://unixwiz.net/techtips/x86-jumps.html)
- - [8088 OPCODES](https://web.archive.org/web/20241103201433/https://pastraiser.com/cpu/i8088/i8088_opcodes.html)
- - [8088 and 8086 opcode table - 8086](https://web.archive.org/web/20240913092244/https://www.retroparla.com/wp-content/uploads/2024/03/8086.pdf)
+ - [Complete 8086 Instruction Set](https://web.archive.org/web/20261005051927/https://yassinebridi.github.io/asm-docs/8086_instruction_set.html)
+ - [Intel x86 JUMP Quick Reference](https://web.archive.org/web/20240822055105/http://unixwiz.net/techtips/x86-jumps.html)
+ - [8086 Opcodes](https://web.archive.org/web/20241103201433/https://pastraiser.com/cpu/i8088/i8088_opcodes.html)
+ - [8086 Instant Reference](https://web.archive.org/web/20240913092244/https://www.retroparla.com/wp-content/uploads/2024/03/8086.pdf)
  - [iAPX 8088/8086/8188/8186 Hardware Reference manual](https://web.archive.org/web/20230315032745/http://www.bitsavers.org/components/intel/8086/210912-001_iAPX_86_88_186_188_Users_Manual_1985.pdf)
 
 ### Optimizations
@@ -20,8 +20,8 @@
 ## MS-DOS Reference
 ### DOS API
  - [DOS Functions (int 21h):](https://web.archive.org/web/20261105192837/https://www.stanislavs.org/helppc/int_21.html) Quick reference for the DOS API.
- - [MS-DOS Version 4.0 Programmer's Reference:](https://web.archive.org/web/20260501124315/https://www.pcjs.org/documents/books/mspl13/msdos/dosref40/) A more in depth version of the above, including Macros for ease of use.
  - [DOS Error Codes](https://web.archive.org/web/20260609184538/https://www.stanislavs.org/helppc/dos_error_codes.html)
+ - [MS-DOS Version 4.0 Programmer's Reference:](https://web.archive.org/web/20260501124315/https://www.pcjs.org/documents/books/mspl13/msdos/dosref40/) A more in depth version of the above, including Macros for ease of use.
 
 ### DOS Data Structures
  - [Quick Overview on DOS PSPs (Program Segment Prefixes)](DOSPSP.md)
@@ -39,14 +39,14 @@
  - [Video BIOS Services (int 10h):](https://web.archive.org/web/20261101101447/https://www.stanislavs.org/helppc/int_10.html) Quick reference for the BIOS Video Functions.
  - [CGA/EGA Default 16 Color Palette File (GPL):](https://lospec.com/palette-list/default-ega-16-color-palette-rejected-5xC7.gpl) Load this file into your favorite image editor to make your own custom 16 color graphics!
  - [Double Buffering Animation using Mode 13h (320x200x256):](https://web.archive.org/web/20171213050819/https://lordgalbalan.tripod.com/s_Homepage_Tutorial.htm) Example of a simple Mode 13h graphics engine using mode 13h, example code written in C.
- - [Colors, Palette manipulation:](https://web.archive.org/web/20230602034306/http://joco.homeserver.hu/vgalessons/lesson6.html) How to manipulate the 256 color VGA palette, with example code written in C.
+ - [Colors and Palette Manipulation:](https://web.archive.org/web/20230602034306/http://joco.homeserver.hu/vgalessons/lesson6.html) How to manipulate the 256 color VGA palette, with example code written in C.
  - [Planet X3's Video Routines:](https://github.com/planet-x3/px3_ose/tree/master/src/video) Includes CGA, EGA, VGA and much more!
- - [FREEVGA Chipset Reference:](https://web.archive.org/web/20240226012640/http://www.osdever.net/FreeVGA/vga/vga.htm) Excellent quick reference for VGA programming.
+ - [VGA Chipset Reference:](https://web.archive.org/web/20240226012640/http://www.osdever.net/FreeVGA/vga/vga.htm) Excellent quick reference for VGA programming.
  - [EGA/VGA Programmers Reference Guide -_Bradley Dyck Kliewer:](https://web.archive.org/web/20260504181906/https://vtda.org/books/Computing/Programming/EGA-VGA-ProgrammersReferenceGuide2ndEd_BradleyDyckKliewer.pdf) A much more in depth reference for EGA/VGA programming, a personal favorite of mine :)
  - [DOSBox-X VGA Debugger Commands:](USE_DB-X.md#video-debug-overlay) Use these commands to simplify debugging your own graphics routines.
- - [How To Switch Modes Without BIOS:](https://web.archive.org/web/20231002050347/http://files.osdev.org/mirrors/geezer/osd/graphics/modes.c) Diferent routines for switching video modes without BIOS interrupts, code written in C.
+ - [How To Switch Video Modes Without BIOS:](https://web.archive.org/web/20231002050347/http://files.osdev.org/mirrors/geezer/osd/graphics/modes.c) Diferent routines for switching video modes without BIOS interrupts, code written in C.
  - [Commander Keen's Adaptive Tile Refresh:](https://web.archive.org/web/20230727185033/https://fabiensanglard.net/ega/) Implementation datails on how the Commander Keen series managed excellent performance on EGA cards.
- - [VGA Mode X and how it helps games:](https://youtu.be/9JNnFOVlFAU) Excellent overview by PCRetroTech, explaining some details about planar graphics and how it helps special video modes.
+ - [VGA Mode X and How It Helps Games:](https://youtu.be/9JNnFOVlFAU) Excellent overview by PCRetroTech, explaining some details about planar graphics and how it helps special video modes.
  - [Old School Blizzard - Sprites, Maps and Palettes:](https://web.archive.org/web/20200605014949/https://ryiron.wordpress.com/2017/05/06/old-school-blizzard-sprites-maps-and-palettes/) An example of old games used Mode X to speed up rendering, with a few code snippets in C.
  - [Graphics Programming Articles - Dr. Dobb's Journal](https://web.archive.org/web/20240501153241/http://www.dcee.net/Files/Programm/Asm/graphpro.lzh)
  - [Michael Abrash’s Graphics Programming Black Book, Special Edition:](https://web.archive.org/web/20240703141746/https://www.jagregory.com/abrash-black-book/) Everything you need to know about VGA/EGA is here: registers, video modes, write modes, page flipping, and much more with lots of code snippets (WARNING: gets very detailed).
