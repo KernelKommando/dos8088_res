@@ -13,8 +13,9 @@ Assuming that [JWasm is already set up](../../DOCS/SETJWASM.md) in your system's
  - MS-DOS can set different values to segment registers before the program starts. Unlike a COM executable, registers CS, DS/ES, and SS all have different values at startup.
  This example uses the ``.stack``, ``.data`` and ``.code`` directives. When DOS loads the EXE into memory, it first places the PSP segment, followed by the code segment, then the data segment and lastly, the stack segment. In this particular example, MS-DOS will always place the segments in this order regardless of where in the ASM file the directives were declared.
 
-<details>Here's how the EXE appears in RAM once loaded in memory
-<summary>
+<details>
+<summary>Here's how the EXE appears in RAM once loaded in memory</summary>
+
 ```
 *** PSP (Program Segment Prefix) ***
 Segm:Offset   Data(Hex)                                        Data(ASCII)
@@ -64,14 +65,17 @@ Segm:Offset   Data(Hex)                                        Data(ASCII)
 ...
 0E08:000000F0 00 00 00 00 00 00 00 00 04 0E 00 00 46 72 00 00  ............Fr..
 ```
- Note that, in this example, both the code segment and data segment overlap each other.
+
+Note that, in this example, both the code segment and data segment overlap each other.
+
 </details>
 
  - On startup, the program has both DS and ES registers pointing to the segment that stores the PSP (Program Segment Prefix). Be sure to save this value before overwriting it, otherwise you won't be able to make use of MS-DOS functions ([int 21h](https://www.stanislavs.org/helppc/int_21.html)) that require it.
  - On startup, the program has no access to it's own data segment. To solve this, use a MOV instruction with the ``@DATA`` directive as seen in the ASM file. This doesn't represent any supported x86 features, instead this tells the assembler to generate an EXE file that, once loaded in RAM, patches the immediate value of said MOV instruction before the application even starts. This way, when the MOV instruction actually executes, the correct segment pointer gets loaded into the specified register. The EXE file itself has a data structure (often refered to as [relocation table](https://en.wikipedia.org/wiki/Relocation_%28computing%29#Relocation_table)) that handles this very specific behavior.
 
 <details>
-<summary>The EXE File's Code VS How it Gets Patched in RAM
+<summary>The EXE File's Code VS How it Gets Patched in RAM</summary>
+
 ```
 *** EXE File Hexdump ***
 Offset   Data(Hex)                                          Data(ASCII)
@@ -113,6 +117,7 @@ Segm:Offset   Data(Opcode)        CPU Instruction
 0E04:00000014 CD21                int  21
 
 ```
+
 </details>
 
  - MS-DOS EXE files can start executing code at any offset of the code segment, this value depends on where the entrypoint is set, which is defined by the ``end`` directive at the end of the ASM file. For example, ``end main`` will result on the ``main`` procedure becoming the program entrypoint. If ``end`` has no procedure specified, then the entrypoint becomes ``CS:0000`` (so, the very beggining of the code segment).

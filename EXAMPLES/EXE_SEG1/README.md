@@ -89,7 +89,7 @@ In the example we have segments with names like "CODE_SEGMENT","DATA_SEGMENT",..
 
 While a segment declaration like the one above might be enough for some cases, the example actually makes use of additional operands besides the segment name, so now let's take a look at...
 
-### The Segment Alingment Operands
+### The Segment Alignment Operands
 
 Look at these 3 segment declarations:
 
@@ -107,7 +107,7 @@ CODE_SEGMENT segment para
 CODE_SEGMENT ends
 ```
 
-All of them share the ``para`` operand  (para=paragraph), which indicates how are the segments aligned (in this case, aligned at a 16 byte boundary). You can replace this operand with ``byte``, ``word`` (2 byte boundary), ``dword`` (4 byte boundary) and ``pages`` (256 byte boundary).
+All of them share the ``para`` (paragraph) operand, which indicates how are the segments aligned (in this case, aligned at a 16 byte boundary, also called paragraph). You can replace this operand with ``byte``, ``word`` (2 byte boundary), ``dword`` (4 byte boundary) and ``pages`` (256 byte boundary).
 
 <details>
 <summary>Here's an example how the segments appear in the EXE, depending if type of aligment is byte or paragraph (``para``).</summary>
@@ -137,11 +137,11 @@ Note that in both cases, the code begins with instruction "mov ax, ds" (opcode 8
 
 Almost all of the aligment operands waste a certain amount of space, however ``byte`` aligment will pack all segments togheter without loosing space.
 
-If unsure which one to pick, **I'll suggest you to stick with ``para`` for paragraph alingment**, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values (you can always know for sure that offset 0000h is the first value of a particular segment).
+If unsure which one to pick, **I'll suggest you to stick with ``para`` for paragraph alignment**, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values on the debugger (you can always know for sure that offset 0000h is the first value of a particular segment).
 
-If you omit the aligment operand, the assembler will still use paragraph aligment, which is the default. With this in mind, you might be considering to just ignore the aligment operand altogether, but I still highly recommend you keep it, so that anybody else who reads your code knows *for sure* what kind of alingment your segments use.
+If you omit the aligment operand, the assembler will still use paragraph aligment, which is the default. With this in mind, you might be considering to just ignore the aligment operand altogether, but I still highly recommend you keep it, so that anybody else who reads your code knows *for sure* what kind of alignment your segments use.
 
-One last important thing to note: while the first segment might be use an alingment different from ``para``, *MS-DOS will still place the first declared segment in a paragraph boundary*, which is standard behavior.
+One last important thing to note: while the first segment might be use an alignment different from ``para``, *MS-DOS will still place the first declared segment in a paragraph boundary*, which is standard behavior.
 
 ### The Segment ``stack`` Operand
 Consider this stack segment declaration:
