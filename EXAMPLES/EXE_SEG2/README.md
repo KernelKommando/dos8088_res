@@ -49,24 +49,35 @@ This example contains code in two separate segments. The TEMP_SEGMENT contains t
 ```
 procedureName proc far
     ; The actual procedure code goes here
-    ret             ; Add the return (if it's a function).
+    ret             ; Optional if it's a function
 procedureName endp
 ```
 
 This does many things:
- - The RET (return) instruction automatically becomes a RETF (far return).
- - The assembler knows that this code could be located in a separate segment. If we jump to this procedure from another segment, a far jump is generated in the code, so the machine code has both segment and offset encoded into it. A very similar thing happens when you call this procedure, the generated call opcode in the machine code must also specify both segment and offset. The far call saves the current segment and offset on the stack once executed.
- - Since every call must contain both a segment and offser value, the far return discards two 16-bit values on the stack instead of just one.
- - If you call this procedure from the same segment however
+ - All RET (return) instructions inside the procedure automatically become RETF (far return).
+ - Now the assembler knows that this code might be located in a separate segment. If we jump to this procedure from another segment, a far jump is generated, with both segment and offset encoded into it. A very similar thing happens when you call this procedure, the generated call in the machine code must also specify both segment and offset. Once executed, the far call saves the current segment and offset on the stack. All calls and jumps to these procedures are made of two 16-bits values.
+ - Since every call must contain both a segment and an offset, the far return uses both values stored on the stack to jump back to the caller, then discards these two, instead of discarding just one value.
+ - If you call this procedure from the same segment however, the assembler generates a "push cs" followed by a near call, that way the far return still works for the current segment.
 
-So, when working with multiple code segments, *try to always use the ``far`` operand on every procedure that has to be called or jumped to*, this ensures that:
- - The procedure declaration in your program can be called from any code segment in the program.
- - All functions return to the right address properly without corrupting the stack.
+So, when working with multiple segments with code in them, *try always to use the ``far`` operand on every procedure that has to be called or jumped to*, this ensures that:
+ - The procedure declaration in your program can be called from any segment in your program.
+ - All procedure function return to the right address properly.
+ - Prevent corrupting the stack and leaving it misaligned.
 
-However, if you are 100% sure that a procedure is going to be called/jumped from the current segment only, then by all means go ahead and use
-This can save you a few bytes of code, but that's it.
+However, if you are 100% sure that a procedure is going to be called/jumped from the current segment only, then use the ``near`` operand instead:
 
-Up to this point, all the other the simpler EXE examples in this repository have used the ``.small`` memory model, but this one uses the ``.large`` memory model. This way, if you omit the ``near`` or ``far`` operands in procedure declarations, the assembler will treat all procedures are ``far`` by default.
+```
+procedureName proc near
+    ; The actual procedure code goes here
+    ret             ; Optional if it's a function
+procedureName endp
+```
+
+This ensures that the RET (return) remains a near return and that all calls to it are always a single 16-bit value (containing only the offset). *This can give you slightly faster code and save you a few bytes* (since the assembler no longer has to generate 32-bit calls/jumps or a dummy ``push cs`` each call). Once declared as ``near``, calling the procedure from another segment results in a **"Cannot have implicit far jump or call to near label"** error, effectively acting as a very crude form of encapsulation[^2].
+
+[^2]: This is not extrictly enforced; a jmp/call can still specify the segment name alongside the procedure name. For example, if this procedure was declared in a segment called CODE_SEGMENT, you can still try to jump to it from another segment using ``jmp CODE_SEGMENT:procedureName``, which can be used for jumping into code that doesn't need to be returned from. On the other hand, I don't recommend doing ``call CODE_SEGMENT:procedureName`` to call a near procedure function from another segment, as the stack will corrupt once it reaches the near return instruction and the code will return to the wrong address. If unsure, stick to just using ``far`` operands on procedure declarations and plain calls/jumps with just the procedure name and no segment in them. The whole point of the ``near`` or ``far`` operands in procedures is to let the assembler do the dirty work for us and hopefully prevent mistakes like these.
+
+Up to this point, all the other the simpler EXE examples in this repository have used the ``.small`` memory model, but this one uses the ``.large`` memory model. This way, if you omit the ``near`` or ``far`` operands in procedure declarations, the assembler will treat all procedures without an operand as ``far`` by default.
 
 
 
