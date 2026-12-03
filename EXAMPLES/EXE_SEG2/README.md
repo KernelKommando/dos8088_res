@@ -54,13 +54,15 @@ procedureName proc far
 procedureName endp
 ```
 
-<details>This does many things under the hood...
-<summary>
+<details>
+<summary>This does many things under the hood...</summary>
+
  - All RET (return) instructions inside the procedure automatically become RETF (far return).
  - Now the assembler knows that this code might be located in a separate segment. If we jump to this procedure from another segment, a far jump is generated, with both segment and offset encoded into it. A very similar thing happens when you call this procedure, the generated call in the machine code must also specify both segment and offset. Once executed, the far call saves the current segment and offset on the stack. All calls and jumps to these procedures are made of two 16-bits values.
  - Since every call must contain both a segment and an offset, the far return uses both values stored on the stack to jump back to the caller. Then on the stack, these two values are discarded.
  - If you call this procedure from the same segment however, the assembler generates a "push cs" followed by a near call, that way the far return still works for the current segment.
-</details>
+
+ </details>
 
 In a nutshell, when working with multiple segments with code in them, **try always to use the ``far`` operand on every procedure that has to be called or jumped to**, this ensures that:
  - The procedure declaration in your program can be called from any segment in your program.
