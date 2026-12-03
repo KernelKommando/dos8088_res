@@ -18,7 +18,7 @@ Unlike the basic segmented executable with simple ``.stack``, ``.data`` and ``.c
 The order in which the segments are declared matters. In this particular example, the stack comes first, then the data segment, with the code segment placed at the end, which is different from typical order used in EXEs (code segment, then data segment and stack segment at the end). When MS-DOS loads the EXE into RAM, the PSP segment is placed under whatever segment was declared first in the ASM file.
 
 <details>
-
+<summary> Here's how the EXE might appear in RAM once loaded in memory </summary>
 ```
 *** PSP (Program Segment Prefix) ***
 Segm:Offset   Data(Hex)                                        Data(ASCII)
@@ -71,8 +71,6 @@ Segm:Offset   Data(Opcode)        CPU Instruction
 0E17:00000019 C3                  ret
 
 ```
-<summary>
-Here's how the EXE might appear in RAM once loaded in memory
 </details>
 
 You can play with the ASM file yourself and rearrange the segment declarations to get other combinations (data, then stack and code at the end, for example). Working with EXEs and custom segments is a little bit like making your own hamburger, you ultimately decide what ingredients to put and in what order (no, this will not be the last time we talk about food).
@@ -110,6 +108,7 @@ CODE_SEGMENT ends
 All of them share the ``para`` operand  (para=paragraph), which indicates how are the segments aligned (in this case, aligned at a 16 byte boundary). You can replace this operand with ``byte``, ``word`` (2 byte boundary), ``dword`` (4 byte boundary) and ``pages`` (256 byte boundary).
 
 <details>
+<summary>Here's an example how the segments appear in the EXE, depending if type of aligment is byte or paragraph (``para``).</summary>
 ```
 Paragraph aligned ("para" operand)
 
@@ -129,8 +128,6 @@ Byte aligned ("byte" operand)
  BA 02 00 E8 05 00 B8 00 4C CD 21 B4 09 CD 21 C3    ........L.!...!.
 ```
 Note that in both cases, the code begins with instruction "mov ax, ds" (opcode 8CDCh)
-<summary>
-Here's an example how the segments appear in the EXE, depending if type of aligment is byte or paragraph (``para``).
 </details>
 
 Almost all of the aligment operands waste a certain amount of space, however ``byte`` aligment will pack all segments togheter without loosing space.
@@ -165,6 +162,7 @@ CODE_SEGMENT ends
 The ``assume`` directive should always go at the very beggining of the code segment, before any procedure declarations or code.
 
 <details>
+<summary>Notes on MASM/TASM compatibility.</summary>
 The prevous code snippet works well in JWasm, as it only needs to know which is the data segment, while the current code segment gets assumed automatically. But, in older assemblers like MASM/TASM, we have to add an additional parameter for CS in the assume directive, that tells the assembler to assume the current code segment:
 
 ```
@@ -175,8 +173,6 @@ CODE_SEGMENT ends
 ```
 
 Placing the assume directive inside a procedure declaration with MASM/TASM results in "unreachable CS from code segment" errors. JWasm isn't to picky about this, as it will allow you to place it in the beggining of a procedure declaration.
-<summary>
-Notes on MASM/TASM compatibility.
 </details>
 
 ### Loading the Data Segment Value Into a Register
