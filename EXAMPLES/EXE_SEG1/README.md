@@ -137,7 +137,7 @@ Note that in both cases, the code begins with instruction "mov ax, ds" (opcode 8
 
 Almost all of the aligment operands waste a certain amount of space, however ``byte`` aligment will pack all segments togheter without loosing space.
 
-If unsure which one to pick, *I'll suggest you to stick with ``para`` for paragraph alingment*, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values (you can always know for sure that offset 0000h is the first value of a particular segment).
+If unsure which one to pick, **I'll suggest you to stick with ``para`` for paragraph alingment**, as it works best for the 8086/8088's segented memory, prevents you from accidentally overwriting data from another segment and makes it easier to find or read offset values (you can always know for sure that offset 0000h is the first value of a particular segment).
 
 If you omit the aligment operand, the assembler will still use paragraph aligment, which is the default. With this in mind, you might be considering to just ignore the aligment operand altogether, but I still highly recommend you keep it, so that anybody else who reads your code knows *for sure* what kind of alingment your segments use.
 
@@ -183,7 +183,7 @@ Placing the assume directive inside a procedure declaration with MASM/TASM resul
 </details>
 
 ### Loading the Data Segment Value Into a Register
-Using ``@DATA`` with custom segment definitions causes the assembler to read data from the first declared segment which might or might not be the intended data segment. To prevent memory corruption, *use the segment name instead*. If our intended data segment is called DATA_SEGMENT then do:
+Using ``@DATA`` with custom segment definitions causes the assembler to read data from the first declared segment which might or might not be the intended data segment. **To prevent memory corruption, use the segment name as the immediate value**. If our intended data segment is called DATA_SEGMENT then do:
 
 ```
 mov ax, DATA_SEGMENT
